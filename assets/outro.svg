@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" width="640" height="170" role="img" aria-labelledby="t d"><title id="t">Got a messy dataset? I'd like to see it.</title><desc id="d">Closing message with a blinking cursor.</desc><style>.sw{transform-box:fill-box;transform-origin:left center;animation:sw 8s cubic-bezier(.6,0,.2,1) infinite both}
+@keyframes sw{0%,18%{transform:scaleX(0);opacity:1}38%,90%{transform:scaleX(1);opacity:1}97%,100%{transform:scaleX(1);opacity:0}}
+.l2{animation:l2 8s ease infinite both}@keyframes l2{0%,16%{opacity:0}24%,90%{opacity:1}97%,100%{opacity:0}}
+.cu{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sw,.l2,.cu{animation:none}}</style><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#D5E0DA" stroke-width="1"/></pattern></defs>
+<rect width="640" height="170" rx="14" fill="#F3F6F1"/><rect width="640" height="170" rx="14" fill="url(#g)"/>
+<rect x=".75" y=".75" width="638.5" height="168.5" rx="13.5" fill="none" stroke="#C9D6CF" stroke-width="1.5"/>
+<line x1="36" y1="0" x2="36" y2="170" stroke="#E8A6B8" stroke-width="1.5"/>
+<text x="64" y="76" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="46" font-weight="700" fill="#18245C" textLength="470" lengthAdjust="spacing">Got a messy dataset?</text>
+<rect class="sw" x="60" y="98" width="316" height="34" rx="5" fill="#FFD84D" opacity=".85"/>
+<text class="l2" x="64" y="126" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="32" font-style="italic" fill="#18245C" textLength="304" lengthAdjust="spacing">I would like to see it.</text>
+<rect class="cu" x="384" y="100" width="3" height="32" fill="#C2255C"/></svg>

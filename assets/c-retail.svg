@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img" aria-labelledby="t d"><title id="t">Retail Forecasting: Drivers and a 6-month forecast</title><desc id="d">A revenue line draws itself, followed by a six-month forecast with a widening confidence band, compared with a seasonal-naive baseline.</desc><style>.h,.f,.b{stroke-dasharray:1;stroke-dashoffset:1}
+.h{animation:ah 11s linear infinite both}.f{animation:af 11s linear infinite both}.b{animation:ab 11s linear infinite both}
+@keyframes ah{0%{stroke-dashoffset:1;opacity:1}34%,90%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ab{0%,34%{stroke-dashoffset:1;opacity:0}35%{opacity:1}46%,90%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes af{0%,38%{stroke-dashoffset:1;opacity:0}39%{opacity:1}54%,90%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+.band{transform-box:fill-box;transform-origin:left center;animation:bd 11s ease infinite both}
+@keyframes bd{0%,50%{transform:scaleX(0);opacity:0}51%{opacity:1}62%,90%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+.lab{animation:lb 11s ease infinite both}@keyframes lb{0%,56%{opacity:0}64%,90%{opacity:1}96%,100%{opacity:0}}@media (prefers-reduced-motion:reduce){.h,.f,.b,.band,.lab{animation:none;stroke-dashoffset:0}}</style><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#D5E0DA" stroke-width="1"/></pattern></defs>
+<rect width="900" height="210" rx="14" fill="#F3F6F1"/><rect width="900" height="210" rx="14" fill="url(#g)"/>
+<rect x=".75" y=".75" width="898.5" height="208.5" rx="13.5" fill="none" stroke="#C9D6CF" stroke-width="1.5"/>
+<line x1="36" y1="0" x2="36" y2="210" stroke="#E8A6B8" stroke-width="1.5"/>
+<text x="64" y="90" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="42" font-weight="700" fill="#18245C">Retail Forecasting</text>
+<rect x="60" y="108" width="320" height="26" rx="4" fill="#FFD84D" opacity=".8"/>
+<text x="64" y="128" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="22" font-style="italic" fill="#18245C" textLength="312" lengthAdjust="spacing">Drivers and a 6-month forecast</text>
+<text x="64" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="17" fill="#5B6572">Python, Statsmodels, Streamlit</text>
+<line x1="452" y1="26" x2="452" y2="184" stroke="#D5E0DA" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+<path d="M476 28V180H868" fill="none" stroke="#18245C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="785.4" y1="34" x2="785.4" y2="178" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="4 6"/>
+<polygon class="band" points="779.0,121.3 791.9,108.3 804.7,92.4 817.5,73.1 830.3,53.8 843.2,38.0 856.0,28.0 856.0,88.1 843.2,88.9 830.3,95.7 817.5,105.9 804.7,116.1 791.9,122.9 779.0,126.8" fill="#C2255C" fill-opacity=".16"/>
+<path class="b" d="M779.0,124.1 L791.9,143.9 L804.7,127.5 L817.5,120.9 L830.3,100.9 L843.2,83.4 L856.0,81.7" pathLength="1" fill="none" stroke="#7B8794" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="h" d="M484.0,170.5 L496.8,159.0 L509.7,133.7 L522.5,136.2 L535.3,112.3 L548.1,119.2 L561.0,101.1 L573.8,113.6 L586.6,117.7 L599.4,139.2 L612.3,141.3 L625.1,146.7 L637.9,143.9 L650.8,127.5 L663.6,120.9 L676.4,100.9 L689.2,83.4 L702.1,81.7 L714.9,85.9 L727.7,78.0 L740.6,101.2 L753.4,115.7 L766.2,118.7 L779.0,124.1" pathLength="1" fill="none" stroke="#18245C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="f" d="M779.0,124.1 L791.9,115.6 L804.7,104.3 L817.5,89.5 L830.3,74.8 L843.2,63.4 L856.0,58.0" pathLength="1" fill="none" stroke="#C2255C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="lab"><text x="868" y="30" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="20" font-style="italic" fill="#C2255C">6-month forecast</text>
+<text x="868" y="166" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="16" font-style="italic" fill="#5B6572">grey: seasonal-naive baseline</text></g></svg>

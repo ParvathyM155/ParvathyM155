@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 48" width="176" height="48" role="img" aria-labelledby="t d"><title id="t">Open to work</title><desc id="d">A pulsing green dot beside the words Open to work</desc><style>.ring{transform-box:fill-box;transform-origin:center;animation:p 2s ease-out infinite}
+@keyframes p{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none;opacity:0}}</style>
+<rect x="1.5" y="1.5" width="173" height="45" rx="22.5" fill="#F3F6F1" stroke="#2A9D8F" stroke-width="2"/>
+<circle class="ring" cx="28" cy="24" r="6" fill="#2A9D8F"/><circle cx="28" cy="24" r="6" fill="#2A9D8F"/>
+<text x="46" y="31" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif" font-size="20" font-weight="700" fill="#18245C">Open to work</text></svg>
