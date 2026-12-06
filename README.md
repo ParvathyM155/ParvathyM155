@@ -102,11 +102,17 @@ There is more where these came from, including EDA write-ups, dashboards and sma
 
 ## How I work
 
-Across my projects, the same habits show up:
+I don't follow one fixed path. Each question gets its own route, and a few habits come along whichever route I take.
 
-- **Clean before I analyse.** Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and checked first, so the analysis rests on data I trust.
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/routes-dark.svg"><img src="assets/routes-light.svg" alt="Four different routes, SQL, pandas, TF-IDF and Excel, each with its own methods, all passing through the same checkpoints: the question, checking the data, comparing options, and ending with something usable." width="100%"></picture>
+
+</div>
+
+- **The question picks the route.** Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. I reach for the simplest tool that answers the question.
+- **Check the data before trusting it.** Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and verified first, so the analysis rests on data I trust.
 - **Compare before I conclude.** I test alternatives side by side, such as several classifiers on the same metrics, or from-scratch models against scikit-learn, instead of trusting a single result.
-- **Use the simplest tool that works.** Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. The question decides the tool.
 - **Finish with something usable.** Most projects end as a dashboard, an app, a report or a website, not just a notebook.
 
 ## Skills
@@ -128,7 +134,7 @@ Across my projects, the same habits show up:
 
 ### Certifications
 
-**Data analytics**
+**Data analytics (highest relevance)**
 
 - **Remote Sensing Data Analytics in Crop Production Forecasting** · ISRO, Indian Institute of Remote Sensing (IIRS), Dehradun · *Jun 2025*
 - **AI/ML for Geodata Analytics** · ISRO, IIRS, Dehradun

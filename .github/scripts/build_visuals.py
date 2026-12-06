@@ -232,6 +232,43 @@ def skills(theme):
                 "Six coloured lines for Languages, Analysis, Visualisation, ML and NLP, Tools and Development. SQL joins Languages and Analysis, and Excel joins Analysis and Visualisation.", b)
 
 
+# ---------------------------------------------------------------- HOW I WORK (several routes, shared checkpoints)
+ROUTES = [  # colour, tool, method
+    ("red", "SQL", "Window functions"),
+    ("teal", "pandas", "Holt-Winters"),
+    ("violet", "TF-IDF", "Random Forest"),
+    ("blue", "Excel", "Pivot tables"),
+]
+CHECKS = [  # x, title, subtitle
+    (70, "The question", "picks the route"),
+    (330, "Check the data", "before trusting it"),
+    (590, "Compare options", "before concluding"),
+]
+
+
+def routes(theme):
+    t = T[theme]
+    H = 362
+    ys = [120 + 58 * i for i in range(4)]
+    b = ""
+    for i, (c, tool, method) in enumerate(ROUTES):
+        y = ys[i]
+        b += (f'<path class="ln" pathLength="1" style="animation-delay:{i*.15:.2f}s" d="M70 {y}H800" stroke="{t[c]}" '
+              f'stroke-width="9" fill="none"/>')
+        for x, lab in ((200, tool), (460, method)):
+            b += f'<circle class="pop" style="animation-delay:{1+i*.1:.2f}s" cx="{x}" cy="{y}" r="9" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>'
+            b += txt(x, y - 19, lab, 13, 500, t["ink"], "middle")
+    top, bot = ys[0] - 22, ys[-1] + 22
+    for x, title, sub in CHECKS:
+        b += f'<rect class="pop" style="animation-delay:1.3s" x="{x-11}" y="{top}" width="22" height="{bot-top}" rx="11" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>'
+        b += txt(x, 44, title, 16, 800, t["ink"], "middle") + txt(x, 63, sub, 13, 400, t["mut"], "middle")
+    b += f'<rect class="pop" style="animation-delay:1.5s" x="793" y="{top}" width="14" height="{bot-top}" rx="7" fill="{t["ink"]}"/>'
+    b += txt(800, 44, "Something usable", 16, 800, t["ink"], "middle") + txt(800, 63, "not just a notebook", 13, 400, t["mut"], "middle")
+    b += txt(24, H - 14, "Different questions, different routes. The checkpoints stay.", 13, 400, t["mut"])
+    return wrap(W, H, "Several routes, shared checkpoints",
+                "Four coloured routes, SQL, pandas, TF-IDF and Excel, each with its own methods. All of them pass through the same checkpoints: the question, checking the data, comparing options, and ending with something usable.", b)
+
+
 # ---------------------------------------------------------------- JOURNEY
 STOPS = [  # title, org, date, kind
     ("BCA (Hons.) begins", "Chinmaya Vishwa Vidyapeeth", "2024", "edu"),
@@ -382,6 +419,7 @@ if __name__ == "__main__":
         write(f"hero-{th}", hero(th))
         write(f"divider-{th}", divider(th))
         write(f"skills-{th}", skills(th))
+        write(f"routes-{th}", routes(th))
         for i, (slug, *_r) in enumerate(NAV):
             write(f"nav-{slug}-{th}", nav(th, i))
     for slug, letter, col, title, sub, route, big, cap, _url in PROJECTS:
