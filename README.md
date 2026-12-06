@@ -1,17 +1,11 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M, Aspiring Data Analyst. An animated analysis notebook draws a rising trend line and a bar chart. Open to data analyst internships." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M, Aspiring Data Analyst. A metro map where five coloured lines run together through the stations Raw data, Clean, Explore and Model to the terminus Decision." width="100%"></picture>
 
-<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn"></picture></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
-<a href="https://github.com/ParvathyM155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio"></picture></a>
+<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="24%"></picture></a><a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="24%"></picture></a><a href="#experience"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-experience-dark.svg"><img src="assets/nav-experience-light.svg" alt="Experience" width="24%"></picture></a><a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="24%"></picture></a>
 
-<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects"></picture></a> <a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills"></picture></a> <a href="#experience"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-experience-dark.svg"><img src="assets/nav-experience-light.svg" alt="Experience"></picture></a> <a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact"></picture></a>
-
-</div>
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%"></picture>
+<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
+<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
 
 </div>
 
@@ -19,23 +13,28 @@
 
 | | |
 |---|---|
-| **Looking for** | Data analyst internships |
 | **Works with** | Data cleaning, exploratory analysis, SQL, dashboards and reporting, applied machine learning |
 | **Core stack** | SQL (MySQL), Python (Pandas, NumPy, scikit-learn), Streamlit, Plotly, Power BI, Excel |
 | **Education** | BCA (Hons.), AI and Data Science, Chinmaya Vishwa Vidyapeeth, Ernakulam (expected 2028) |
 | **Experience** | 4 internships and 3 certifications, including ISRO-IIRS and IBM |
 | **Based in** | Thrissur, Kerala, India |
 
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%"></picture>
+
+</div>
+
 ## Featured Projects
 
-A few of the projects I'm proudest of. Tap a card to open the repository, or read the story behind each one underneath.
+Every project is a route: where the data starts, the method in the middle, and what came out at the end. Tap a row to open the repository.
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155/redflag-sql"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-redflag-dark.svg"><img src="assets/card-redflag-light.svg" alt="RedFlag: fraud detection in pure SQL. 12 fraud patterns across 200K simulated transactions." width="48%"></picture></a>
-<a href="https://github.com/ParvathyM155/retail-sales-forecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-retail-dark.svg"><img src="assets/card-retail-light.svg" alt="Retail sales forecasting: 73K transactions cleaned and a 6-month forecast." width="48%"></picture></a>
-<a href="https://github.com/ParvathyM155/phishing-email-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-phishing-dark.svg"><img src="assets/card-phishing-light.svg" alt="Phishing email detection: 98.41 percent accuracy on 82,486 emails." width="48%"></picture></a>
-<a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-reviewer-dark.svg"><img src="assets/card-reviewer-light.svg" alt="AI Project Reviewer: scores a GitHub README the way a recruiter would read it." width="48%"></picture></a>
+<a href="https://github.com/ParvathyM155/redflag-sql"><img src="assets/row-redflag.svg" alt="RedFlag, fraud detection in pure SQL. Route: transactions, window functions, fraud flags. Result: 12 fraud patterns found." width="100%"></a>
+<a href="https://github.com/ParvathyM155/retail-sales-forecasting"><img src="assets/row-sales.svg" alt="Sales forecasting, retail analytics for 8 stores. Route: sales data, Holt-Winters, forecast. Result: 73K transactions cleaned." width="100%"></a>
+<a href="https://github.com/ParvathyM155/phishing-email-detection"><img src="assets/row-phishing.svg" alt="Phishing detection, NLP classification of emails. Route: emails, Random Forest, verdict. Result: 98.41 percent accuracy on 82,486 emails." width="100%"></a>
+<a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><img src="assets/row-reviewer.svg" alt="Project Reviewer, recruiter-style README scoring. Route: README, NLP scoring, score. Result: 3 scores per README." width="100%"></a>
 
 </div>
 
@@ -45,12 +44,6 @@ A few of the projects I'm proudest of. Tap a card to open the repository, or rea
 <summary><b>RedFlag: fraud detection in pure SQL</b> &nbsp;·&nbsp; <code>MySQL</code> <code>window functions</code> <code>subqueries</code></summary>
 
 <br>
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-net-dark.svg"><img src="assets/c-net-light.svg" alt="A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain" width="100%"></picture>
-
-</div>
 
 - **Problem:** detect fraud in a large transaction set using SQL alone, with no Python and no ML libraries.
 - **Approach:** rule-based detection over 200,000 simulated fintech transactions, using `GROUP BY / HAVING`, correlated subqueries, and window functions (`LAG`, `ROW_NUMBER`).
@@ -65,12 +58,6 @@ A few of the projects I'm proudest of. Tap a card to open the repository, or rea
 
 <br>
 
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-bars-dark.svg"><img src="assets/c-bars-light.svg" alt="Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold" width="100%"></picture>
-
-</div>
-
 - **Problem:** find out what actually drives revenue across 8 stores, and forecast the next six months.
 - **Approach:** cleaned 73,000 transactions over two years (mixed date formats, net revenue validated against the discount formula), ran a regression-based driver analysis, forecast with Holt-Winters against a seasonal-naive baseline, and segmented stores into 3 behavioural groups with KMeans and PCA.
 - **Result:** promotions and discount depth had **no measurable effect on units sold**, while category mix and unit price drove revenue far more. Delivered as an interactive Streamlit dashboard with region, category and date filters and KPI cards.
@@ -83,12 +70,6 @@ A few of the projects I'm proudest of. Tap a card to open the repository, or rea
 <summary><b>Phishing email detection with NLP</b> &nbsp;·&nbsp; <code>scikit-learn</code> <code>TF-IDF</code></summary>
 
 <br>
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-gauge-dark.svg"><img src="assets/c-gauge-light.svg" alt="Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email" width="100%"></picture>
-
-</div>
 
 - **Problem:** classify emails as phishing or legitimate.
 - **Approach:** combined TF-IDF text features with URL-count and message-length metadata across 82,486 emails, then trained and compared Logistic Regression, Random Forest, Naive Bayes and a Neural Network on accuracy, precision, recall and F1.
@@ -103,15 +84,9 @@ A few of the projects I'm proudest of. Tap a card to open the repository, or rea
 
 <br>
 
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/c-radar-dark.svg"><img src="assets/c-radar-light.svg" alt="A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output" width="100%"></picture>
-
-</div>
-
 - **Problem:** give developers recruiter-style feedback on how a project README reads.
 - **Approach:** pulled READMEs through the GitHub API and scored them with rule-based NLP (TextBlob) on professionalism, hiring appeal and ATS keyword strength.
-- **Result:** a deployed Streamlit app with Plotly visualisations. The radar shows sample output.
+- **Result:** a deployed Streamlit app with Plotly visualisations.
 
 [View the code](https://github.com/ParvathyM155/AI-Github-Project-Reviewer)
 
@@ -121,7 +96,7 @@ There is more where these came from, including EDA write-ups, dashboards and sma
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg"><img src="assets/btn-repos-light.svg" alt="View all repositories"></picture></a>
+<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/btn-repos.svg" alt="View all repositories" width="330"></a>
 
 </div>
 
@@ -138,11 +113,11 @@ Across my projects, the same habits show up:
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/marquee-dark.svg"><img src="assets/marquee-light.svg" alt="Skill chips scrolling past: Python, SQL, Pandas, NumPy, scikit-learn, Statsmodels, Streamlit, Plotly, Power BI, Excel, MySQL, BigQuery, GCP, Flask, spaCy, SHAP, TF-IDF, KMeans, Holt-Winters, Git and Jupyter" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" alt="Skills drawn as a metro map with six lines. Languages: Python, SQL, R, Java, C, Kotlin. Analysis: data cleaning, SQL, EDA, statistics, joins, Excel, window functions, pivot tables. Visualisation: Power BI, Streamlit, Plotly, Matplotlib, Seaborn, Excel. ML and NLP: scikit-learn, Statsmodels, KMeans, PCA, Holt-Winters, SHAP, TF-IDF, spaCy. Tools: Pandas, NumPy, MySQL, BigQuery, GCP, Git, GitHub, Jupyter. Development: Flask, HTML, CSS, JavaScript, APIs, Android." width="100%"></picture>
 
 </div>
 
-<details open>
+<details>
 <summary><b>Full skills list</b></summary>
 
 <br>
@@ -159,6 +134,12 @@ Across my projects, the same habits show up:
 </details>
 
 ## Experience
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" alt="A route from starting the BCA in 2024, through the IBM Python course in January 2025, ISRO-IIRS remote sensing in June 2025, the AI internship in June to July 2025, the VOIS internship in September to October 2025 and the IICT AI and ML internship in June to July 2026, to the expected BCA completion in 2028." width="100%"></picture>
+
+</div>
 
 ### Internships
 
@@ -194,14 +175,10 @@ Across my projects, the same habits show up:
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" alt="Let’s turn messy data into clear decisions. Open to data analyst internships." width="100%"></picture>
+<img src="assets/banner.svg" alt="Let’s turn messy data into clear decisions." width="100%">
 
-<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn"></picture></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
-<a href="https://github.com/ParvathyM155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio"></picture></a>
-
-<br>
+<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
 
 **parvathym155@gmail.com**
-
 
 </div>

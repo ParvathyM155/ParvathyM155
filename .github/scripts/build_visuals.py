@@ -1,298 +1,395 @@
-"""Builds every animated SVG used by the profile README (dark + light variants).
-Run from the repo root:  python .github/scripts/build_visuals.py
-Pure standard library. Output goes to assets/.
+#!/usr/bin/env python3
+"""Builds the metro-map visuals for the profile README into assets/.
+Pure standard library. Run from the repo root:  python .github/scripts/build_visuals.py
+Edit the CONTENT section to change names, links, skills or milestones, then re-run.
 """
-import math, os, re
-from xml.sax.saxutils import escape
+import math, os, random
+from xml.sax.saxutils import escape as esc
 
-OUT = "assets"
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
+W = 880
+FONT = "'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif"
 
+# ---------------------------------------------------------------- tokens
 T = {
-    "dark": dict(fg="#E6EDF3", mut="#8B949E", faint="#30363D", card="#11161D", blue="#58A6FF",
-                 orange="#FF8A4C", green="#3FB950", purple="#A371F7", red="#FF6B6B", on_orange="#1B1B1B"),
-    "light": dict(fg="#1F2328", mut="#59636E", faint="#D0D7DE", card="#F6F8FA", blue="#0969DA",
-                  orange="#D9480F", green="#1A7F37", purple="#8250DF", red="#CF222E", on_orange="#FFFFFF"),
+    "dark": dict(panel="#13234A", ink="#EAF0FF", mut="#9FB0D6", faint="#2C4278", sf="#13234A", ss="#EAF0FF",
+                 grid="#FFFFFF", gop=".05",
+                 red="#FF5A5F", amber="#FFB020", teal="#19C3A6", blue="#4C8DFF", violet="#A26BFF", pink="#FF5FA2"),
+    "light": dict(panel="#F1F5FC", ink="#10244A", mut="#4F6086", faint="#C3D1EA", sf="#FFFFFF", ss="#10244A",
+                  grid="#10244A", gop=".06",
+                  red="#E0393E", amber="#E58A00", teal="#0E9F88", blue="#2D6BEA", violet="#7C4DD6", pink="#D6307C"),
 }
+BOARD = dict(bg="#0E1A38", edge="#2A4075", tile="#1B2D5B", ink="#F4F7FF", mut="#9FB0D6", amber="#FFC247",
+             red="#FF5A5F", teal="#19C3A6", blue="#4C8DFF", violet="#A26BFF", pink="#FF5FA2")
+
+CSS = ("@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
+       "@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}"
+       "@keyframes fade{from{opacity:0}to{opacity:1}}"
+       ".ln{stroke-dasharray:1;animation:draw 1.5s cubic-bezier(.35,.7,.2,1) both}"
+       ".pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}"
+       ".fd{animation:fade .7s ease both}"
+       "@media (prefers-reduced-motion:reduce){.ln,.pop,.fd{animation:none}}")
 
 
-def svg(w, h, title, desc, css, body, defs=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
-            f'aria-labelledby="t d"><title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>'
-            f'<style>{css}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>'
-            f'<defs>{defs}</defs>{body}</svg>')
+# ---------------------------------------------------------------- helpers
+def wrap(w, h, title, desc, body, css=CSS):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">'
+            f'<title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc><style>{css}</style>{body}</svg>')
 
 
-def kf(name, frames):
-    """frames: list of (percent, css) -> @keyframes string"""
-    return "@keyframes %s{%s}" % (name, "".join(f"{p:.4f}%{{{c}}}" for p, c in frames))
+def txt(x, y, s, size=14, wt=400, fill="#000", anchor="start", extra=""):
+    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{wt}" '
+            f'fill="{fill}" text-anchor="{anchor}" {extra}>{esc(s)}</text>')
 
 
-def write(name, theme, content):
-    with open(os.path.join(OUT, f"{name}-{theme}.svg"), "w", encoding="utf-8") as f:
-        f.write(content)
+def unit(a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    n = math.hypot(dx, dy)
+    return dx / n, dy / n
 
 
+def offset_pts(pts, d):
+    segs = [unit(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+    out = []
+    for i, p in enumerate(pts):
+        if i in (0, len(pts) - 1):
+            u = segs[0] if i == 0 else segs[-1]
+            out.append((p[0] + u[1] * d, p[1] - u[0] * d))
+        else:
+            u1, u2 = segs[i - 1], segs[i]
+            n1, n2 = (u1[1], -u1[0]), (u2[1], -u2[0])
+            k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1])
+            out.append((p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k))
+    return out
 
 
-# ------------------------------------------------------------------ HERO
-def hero(t):
-    W, H, DUR = 900, 340, 9.0
-    css = f"""
-.wipe{{animation:wipe 1.5s cubic-bezier(.2,.7,.2,1) both}}
-@keyframes wipe{{from{{width:0}}to{{width:520px}}}}
-.bar{{transform-box:fill-box;transform-origin:left;animation:bar 1.3s .6s cubic-bezier(.2,.7,.2,1) both}}
-@keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-.cur{{animation:cur 1s steps(1) infinite}}
-@keyframes cur{{50%{{opacity:0}}}}
-.rise{{animation:rise .7s ease-out both}}
-@keyframes rise{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
-.pu{{transform-box:fill-box;transform-origin:center;animation:pu 1.8s ease-out infinite}}
-@keyframes pu{{0%{{opacity:.7;transform:scale(1)}}100%{{opacity:0;transform:scale(3.2)}}}}
-.ph{{opacity:0}}
-@media (prefers-reduced-motion:reduce){{.r0{{opacity:1!important;transform:none!important}}.cur{{display:none}}}}
-"""
-    phrases = ["data cleaning & EDA", "SQL & Python analysis", "dashboards & reporting", "data storytelling"]
-    for i in range(4):
-        css += kf(f"r{i}", [(0, "opacity:0;transform:translateY(10px)"), (3, "opacity:1;transform:none"),
-                            (22, "opacity:1;transform:none"), (25, "opacity:0;transform:translateY(-10px)"), (100, "opacity:0")])
-        css += f".r{i}{{animation:r{i} 12s linear infinite;animation-delay:{i*3}s}}"
-    # dashboard animation
-    css += kf("fade", [(0, "opacity:1"), (92, "opacity:1"), (97, "opacity:0"), (100, "opacity:0")])
-    css += f".dsh{{animation:fade {DUR}s linear infinite}}"
-    css += kf("draw", [(0, "stroke-dashoffset:1"), (4, "stroke-dashoffset:1"), (38, "stroke-dashoffset:0"), (100, "stroke-dashoffset:0")])
-    css += f".ln{{stroke-dasharray:1;animation:draw {DUR}s ease-out infinite}}"
-    css += kf("area", [(0, "opacity:0"), (30, "opacity:0"), (42, "opacity:1"), (100, "opacity:1")])
-    css += f".ar{{animation:area {DUR}s linear infinite}}"
-    css += kf("pop", [(0, "opacity:0;transform:scale(.2)"), (37, "opacity:0;transform:scale(.2)"), (41, "opacity:1;transform:scale(1.3)"), (44, "opacity:1;transform:scale(1)"), (100, "opacity:1;transform:scale(1)")])
-    css += f".dt{{transform-box:fill-box;transform-origin:center;animation:pop {DUR}s ease-out infinite}}"
-    heights = [26, 34, 30, 42, 38, 50, 46, 62]
-    for k in range(8):
-        st = 8 + k * 3.2
-        css += kf(f"b{k}", [(0, "transform:scaleY(0)"), (st, "transform:scaleY(0)"), (st + 7, "transform:scaleY(1)"), (100, "transform:scaleY(1)")])
-        css += f".b{k}{{transform-box:fill-box;transform-origin:bottom;animation:b{k} {DUR}s cubic-bezier(.2,.7,.2,1) infinite}}"
-    b = []
-    b.append(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="{t["card"]}" stroke="{t["faint"]}"/>')
-    b.append('<g clip-path="url(#pc)"><rect width="900" height="340" fill="url(#grid)" opacity=".4"/></g>')
-    # left copy
-    b.append(f'<text x="44" y="62" font-family="{MONO}" font-size="15" fill="{t["green"]}">~/parvathy $ <tspan fill="{t["mut"]}">whoami</tspan>'
-             f'<tspan class="cur" fill="{t["green"]}"> ▍</tspan></text>')
-    b.append(f'<g clip-path="url(#nm)"><text x="42" y="132" font-family="{SANS}" font-size="70" font-weight="800" letter-spacing="-2.5" fill="{t["fg"]}">Parvathy M</text></g>')
-    b.append(f'<rect class="bar" x="44" y="148" width="150" height="5" rx="2.5" fill="url(#ag)"/>')
-    b.append(f'<text class="rise" style="animation-delay:.9s" x="44" y="190" font-family="{SANS}" font-size="26" font-weight="650" fill="{t["fg"]}">Aspiring Data Analyst</text>')
-    for i, p in enumerate(phrases):
-        b.append(f'<text class="ph r{i}" x="44" y="226" font-family="{MONO}" font-size="19" fill="{t["orange"]}"><tspan fill="{t["mut"]}">skills → </tspan>{escape(p)}</text>')
-    b.append(f'<g class="rise" style="animation-delay:1.3s"><rect x="44" y="244" width="296" height="30" rx="15" fill="none" stroke="{t["green"]}" stroke-width="1.5"/>'
-             f'<circle class="pu" cx="61" cy="259" r="4.5" fill="{t["green"]}"/><circle cx="61" cy="259" r="4.5" fill="{t["green"]}"/>'
-             f'<text x="74" y="264" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{t["fg"]}">Open to data analyst internships</text></g>')
-    b.append(f'<text x="44" y="314" font-family="{SANS}" font-size="14" fill="{t["mut"]}">BCA (Hons.) · AI &amp; Data Science · Thrissur, Kerala</text>')
-    # dashboard panel
-    px, py, pw, ph = 520, 44, 340, 252
-    b.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{t["fg"]}" fill-opacity=".03" stroke="{t["faint"]}"/>')
-    for k, c in enumerate((t["orange"], t["green"], t["blue"])):
-        b.append(f'<circle cx="{px+20+k*14}" cy="{py+20}" r="4" fill="{c}" opacity=".85"/>')
-    b.append(f'<text x="{px+pw-20}" y="{py+24}" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{t["mut"]}">analysis.ipynb</text>')
-    b.append(f'<path d="M{px} {py+38}H{px+pw}" stroke="{t["faint"]}"/>')
-    x0, x1, ytop, ybot = px + 24, px + pw - 24, py + 62, py + 142
-    for gy in (ytop, (ytop + ybot) / 2, ybot):
-        b.append(f'<path d="M{x0} {gy}H{x1}" stroke="{t["faint"]}" stroke-dasharray="3 5"/>')
-    ys = [138, 122, 130, 108, 114, 92, 98, 76]
-    pts = [(x0 + i * (x1 - x0) / 7, py + y - 20) for i, y in enumerate(ys)]
-    line = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    area = line + f"L{x1:.1f},{ybot}L{x0:.1f},{ybot}Z"
-    d = []
-    d.append(f'<path class="ar" d="{area}" fill="url(#af)"/>')
-    d.append(f'<path class="ln" pathLength="1" d="{line}" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
-    lx, ly = pts[-1]
-    d.append(f'<g class="dt"><circle class="pu" cx="{lx:.1f}" cy="{ly:.1f}" r="5" fill="{t["orange"]}"/><circle cx="{lx:.1f}" cy="{ly:.1f}" r="5.5" fill="{t["orange"]}" stroke="{t["card"]}" stroke-width="2"/></g>')
-    base = py + ph - 22
-    d.append(f'<path d="M{x0} {base}H{x1}" stroke="{t["faint"]}"/>')
-    bw, gap = 24, (x1 - x0 - 8 * 24) / 7
-    for k, hh in enumerate(heights):
-        col = t["orange"] if k == 7 else t["blue"]
-        d.append(f'<rect class="b{k}" x="{x0 + k*(bw+gap):.1f}" y="{base-hh}" width="{bw}" height="{hh}" rx="5" fill="{col}" opacity="{1 if k==7 else .8}"/>')
-    b.append(f'<g class="dsh">{"".join(d)}</g>')
-    defs = (f'<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="{t["faint"]}" stroke-width="1"/>'
-            f'<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="30 30" dur="4s" repeatCount="indefinite"/></pattern>'
-            f'<clipPath id="pc"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18"/></clipPath>'
-            f'<clipPath id="nm"><rect class="wipe" x="44" y="68" height="90" width="520"/></clipPath>'
-            f'<linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="{t["orange"]}"/><stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
-            f'<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="{x0}" x2="{x1}" y1="0" y2="0"><stop offset="0" stop-color="{t["blue"]}"/><stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
-            f'<linearGradient id="af" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{t["blue"]}" stop-opacity=".28"/><stop offset="1" stop-color="{t["blue"]}" stop-opacity="0"/></linearGradient>')
-    return svg(W, H, "Parvathy M, Aspiring Data Analyst",
-               "Name and title beside an animated analysis notebook that draws a rising trend line and a bar chart. A rotating line lists skills: data cleaning and EDA, SQL and Python analysis, dashboards and reporting, and data storytelling. A green status pill reads: Open to data analyst internships.",
-               css, "".join(b), defs)
+def rounded_path(pts, d, R=56):
+    """Parallel line at signed offset d (positive = left of travel) with concentric rounded bends."""
+    o = offset_pts(pts, d)
+    cmd = [f"M{o[0][0]:.1f} {o[0][1]:.1f}"]
+    for i in range(1, len(o) - 1):
+        u1, u2 = unit(o[i - 1], o[i]), unit(o[i], o[i + 1])
+        cross = u1[0] * u2[1] - u1[1] * u2[0]
+        th = math.acos(max(-1, min(1, u1[0] * u2[0] + u1[1] * u2[1])))
+        r = R + d if cross > 0 else R - d
+        t = r * math.tan(th / 2)
+        a = (o[i][0] - u1[0] * t, o[i][1] - u1[1] * t)
+        b = (o[i][0] + u2[0] * t, o[i][1] + u2[1] * t)
+        cmd.append(f"L{a[0]:.1f} {a[1]:.1f}Q{o[i][0]:.1f} {o[i][1]:.1f} {b[0]:.1f} {b[1]:.1f}")
+    cmd.append(f"L{o[-1][0]:.1f} {o[-1][1]:.1f}")
+    return "".join(cmd)
 
 
-# ------------------------------------------------------------ PROJECT CARDS
-CARDS = [
-    dict(key="redflag", repo="redflag-sql", kick="SQL · FRAUD ANALYTICS", title="RedFlag",
-         sub=["Fraud detection in pure SQL, with no", "Python and no ML libraries."],
-         metric="12", label="fraud patterns across 200K simulated transactions",
-         tags=["MySQL", "Window functions", "Subqueries"], col="orange"),
-    dict(key="retail", repo="retail-sales-forecasting", kick="PYTHON · FORECASTING · DASHBOARD", title="Retail Sales Forecasting",
-         sub=["What drives revenue across 8 stores,", "and what comes next."],
-         metric="73K", label="transactions cleaned, plus a 6-month forecast",
-         tags=["Statsmodels", "KMeans", "Streamlit"], col="green"),
-    dict(key="phishing", repo="phishing-email-detection", kick="NLP · CLASSIFICATION", title="Phishing Email Detection",
-         sub=["TF-IDF text features combined with", "URL-count and length metadata."],
-         metric="98.41%", label="accuracy with Random Forest on 82,486 emails",
-         tags=["scikit-learn", "TF-IDF", "NLP"], col="purple"),
-    dict(key="reviewer", repo="AI-Github-Project-Reviewer", kick="NLP · STREAMLIT APP", title="AI Project Reviewer",
-         sub=["Scores a GitHub README the way", "a recruiter would read it."],
-         metric="3", label="scores per README, including ATS keyword strength",
-         tags=["TextBlob", "GitHub API", "Streamlit"], col="blue"),
+def panel(t, w, h, rx=24, grid=True):
+    s = (f'<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath></defs>'
+         f'<rect width="{w}" height="{h}" rx="{rx}" fill="{t["panel"]}"/>')
+    if grid:
+        g = "".join(f'M{x} 0V{h}' for x in range(40, w, 40)) + "".join(f'M0 {y}H{w}' for y in range(40, h, 40))
+        s += f'<path d="{g}" stroke="{t["grid"]}" stroke-opacity="{t["gop"]}" stroke-width="1" clip-path="url(#c)" fill="none"/>'
+    return s
+
+
+def write(name, svg):
+    os.makedirs("assets", exist_ok=True)
+    with open(f"assets/{name}.svg", "w", encoding="utf-8") as f:
+        f.write(svg)
+
+
+# ---------------------------------------------------------------- HERO
+def hero(theme):
+    t = T[theme]
+    cols = [t["violet"], t["blue"], t["teal"], t["amber"], t["red"]]  # top to bottom
+    H = 420
+    P = [(-30, 346), (190, 346), (250, 286), (560, 286), (660, 186), (846, 186)]
+    b = panel(t, W, H, 28)
+    lines = ""
+    for i, c in enumerate(cols):
+        d = (2 - i) * 12
+        lines += (f'<path class="ln" pathLength="1" style="animation-delay:{i*.14:.2f}s" d="{rounded_path(P, d)}" '
+                  f'fill="none" stroke="{c}" stroke-width="9" stroke-linecap="butt"/>')
+    b += f'<g clip-path="url(#c)">{lines}</g>'
+    stops = [(95, 346, "Raw data"), (330, 286, "Clean"), (480, 286, "Explore"), (740, 186, "Model")]
+    for k, (x, y, name) in enumerate(stops):
+        dl = 1.0 + k * .22
+        b += (f'<rect class="pop" style="animation-delay:{dl:.2f}s" x="{x-10}" y="{y-34}" width="20" height="68" rx="10" '
+              f'fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>')
+        b += txt(x, y + 54, name, 15, 700, t["ink"], "middle", f'class="fd" style="animation-delay:{dl+.2:.2f}s"')
+    b += (f'<rect class="pop" style="animation-delay:1.9s" x="840" y="150" width="13" height="72" rx="6.5" fill="{t["ink"]}"/>')
+    b += txt(872, 240, "Decision", 15, 700, t["ink"], "end", 'class="fd" style="animation-delay:2.1s"')
+    b += txt(48, 138, "Parvathy M", 78, 800, t["ink"], extra='letter-spacing="-2.5"')
+    b += txt(50, 184, "Aspiring Data Analyst", 28, 700, t["blue"])
+    b += txt(50, 218, "BCA (Hons.) student in AI and Data Science", 16, 400, t["mut"])
+    b += txt(50, 240, "Thrissur, Kerala, India", 16, 400, t["mut"])
+    b += f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27.5" fill="none" stroke="{t["faint"]}" stroke-width="1.5"/>'
+    return wrap(W, H, "Parvathy M, Aspiring Data Analyst",
+                "A metro map in which five coloured lines run together through the stations Raw data, Clean, Explore and Model to the terminus Decision.", b)
+
+
+# ---------------------------------------------------------------- NAV
+NAV = [("projects", "Projects", "blue"), ("skills", "Skills", "teal"), ("experience", "Experience", "amber"), ("contact", "Contact", "pink")]
+
+
+def nav(theme, i):
+    t = T[theme]
+    slug, label, col = NAV[i]
+    x0 = 110 if i == 0 else 0
+    x1 = 110 if i == len(NAV) - 1 else 220
+    b = f'<line x1="{x0}" y1="30" x2="{x1}" y2="30" stroke="{t[col]}" stroke-width="10"/>'
+    b += f'<circle cx="110" cy="30" r="13" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="4"/>'
+    b += txt(110, 72, label, 18, 700, t["ink"], "middle")
+    return wrap(220, 88, f"Go to {label}", f"A station on the line that jumps to the {label} section.", b, "")
+
+
+# ---------------------------------------------------------------- DIVIDER
+def divider(theme):
+    t = T[theme]
+    cols = [t["violet"], t["blue"], t["teal"], t["amber"], t["red"]]
+    b = (f'<defs><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/>'
+         f'<stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+         f'<mask id="m"><rect width="{W}" height="36" fill="url(#g)"/></mask></defs><g mask="url(#m)">')
+    for i, c in enumerate(cols):
+        b += f'<line x1="0" y1="{9+i*4.5:.1f}" x2="{W}" y2="{9+i*4.5:.1f}" stroke="{c}" stroke-width="3"/>'
+    b += f'</g><rect x="{W/2-8}" y="1" width="16" height="34" rx="8" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3"/>'
+    return wrap(W, 36, "Section divider", "Five thin coloured lines pass through a single station.", b, "")
+
+
+# ---------------------------------------------------------------- PROJECT BOARD ROWS
+PROJECTS = [
+    ("row-redflag", "R", "red", "RedFlag", "Fraud detection in pure SQL",
+     ("Transactions", "Window functions", "Fraud flags"), "12", "fraud patterns found", "https://github.com/ParvathyM155/redflag-sql"),
+    ("row-sales", "S", "teal", "Sales forecasting", "Retail analytics, 8 stores",
+     ("Sales data", "Holt-Winters", "Forecast"), "73K", "transactions cleaned", "https://github.com/ParvathyM155/retail-sales-forecasting"),
+    ("row-phishing", "P", "violet", "Phishing detection", "NLP classification of emails",
+     ("Emails", "Random Forest", "Verdict"), "98.41%", "accuracy on 82,486 emails", "https://github.com/ParvathyM155/phishing-email-detection"),
+    ("row-reviewer", "A", "blue", "Project Reviewer", "Recruiter-style README scoring",
+     ("README", "NLP scoring", "Score"), "3", "scores per README", "https://github.com/ParvathyM155/AI-Github-Project-Reviewer"),
 ]
 
 
-def card(t, c):
-    W, H = 420, 268
-    col = t[c["col"]]
-    css = ("@keyframes shn{0%{transform:translateX(-90px)}45%,100%{transform:translateX(430px)}}.shn{animation:shn 5s ease-in-out infinite}"
-           "@keyframes nud{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}.nud{animation:nud 2.2s ease-in-out infinite}")
-    b = [f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16" fill="{t["card"]}" stroke="{t["faint"]}"/>',
-         f'<g clip-path="url(#cc)"><rect x="0" y="0" width="{W}" height="5" fill="{col}"/><rect class="shn" x="0" y="0" width="80" height="5" fill="#fff" opacity=".55"/></g>',
-         f'<text x="24" y="38" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing=".8" fill="{col}">{escape(c["kick"])}</text>',
-         f'<text x="24" y="70" font-family="{SANS}" font-size="24" font-weight="750" letter-spacing="-.4" fill="{t["fg"]}">{escape(c["title"])}</text>',
-         f'<text x="24" y="95" font-family="{SANS}" font-size="13.5" fill="{t["mut"]}">{escape(c["sub"][0])}</text>',
-         f'<text x="24" y="114" font-family="{SANS}" font-size="13.5" fill="{t["mut"]}">{escape(c["sub"][1])}</text>',
-         f'<text x="22" y="168" font-family="{SANS}" font-size="46" font-weight="800" letter-spacing="-1.5" fill="{col}">{escape(c["metric"])}</text>',
-         f'<text x="24" y="190" font-family="{SANS}" font-size="13" fill="{t["fg"]}">{escape(c["label"])}</text>']
-    x = 24
-    for tg in c["tags"]:
-        w = len(tg) * 7 + 24
-        b.append(f'<rect x="{x}" y="206" width="{w:.0f}" height="24" rx="12" fill="none" stroke="{col}" stroke-width="1.3"/>'
-                 f'<text x="{x+12}" y="222" font-family="{MONO}" font-size="11.5" fill="{t["fg"]}">{escape(tg)}</text>')
-        x += w + 8
-    b.append(f'<path d="M24 240H{W-24}" stroke="{t["faint"]}"/>')
-    b.append(f'<text x="24" y="258" font-family="{MONO}" font-size="11" fill="{t["mut"]}">{escape(c["repo"])}</text>')
-    b.append(f'<g class="nud"><text x="{W-24}" y="258" text-anchor="end" font-family="{SANS}" font-size="13" font-weight="700" fill="{col}">View project →</text></g>')
-    defs = f'<clipPath id="cc"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="16"/></clipPath>'
-    return svg(W, H, c["title"], f'{c["title"]}: {" ".join(c["sub"])} {c["metric"]} {c["label"]}. Built with {", ".join(c["tags"])}.', css, "".join(b), defs)
+def board_row(letter, col, title, sub, route, big, cap):
+    B = BOARD
+    c = B[col]
+    h = 104
+    b = f'<rect x="2" y="6" width="{W-4}" height="92" rx="18" fill="{B["bg"]}" stroke="{B["edge"]}" stroke-width="1.5"/>'
+    b += f'<circle cx="56" cy="52" r="25" fill="{c}"/>' + txt(56, 62, letter, 27, 800, B["bg"], "middle")
+    b += txt(100, 48, title, 24, 800, B["ink"]) + txt(100, 72, sub, 14, 400, B["mut"])
+    xs = (384, 502, 620)
+    b += f'<line x1="{xs[0]}" y1="46" x2="{xs[2]}" y2="46" stroke="{c}" stroke-width="5"/>'
+    for k, (x, lab) in enumerate(zip(xs, route)):
+        fill = c if k == 2 else B["bg"]
+        b += f'<circle cx="{x}" cy="46" r="8" fill="{fill}" stroke="{c}" stroke-width="3.5"/>'
+        b += txt(x, 74, lab, 12.5, 400, B["mut"], "middle")
+    # split-flap tiles, right aligned
+    widths = [19 if ch == "." else 32 for ch in big]
+    total = sum(widths) + 4 * (len(big) - 1)
+    x = 862 - total
+    for ch, wd in zip(big, widths):
+        b += f'<rect x="{x}" y="20" width="{wd}" height="46" rx="6" fill="{B["tile"]}"/>'
+        b += f'<line x1="{x}" y1="43" x2="{x+wd}" y2="43" stroke="{B["bg"]}" stroke-width="1.6"/>'
+        b += txt(x + wd / 2, 53, ch, 32, 800, B["amber"], "middle")
+        x += wd + 4
+    b += txt(862, 85, cap, 12.5, 400, B["mut"], "end")
+    return wrap(W, h, f"{title}: {sub}. {big} {cap}.", f"Departures-board row for the project {title}, showing its route {' to '.join(route)} and the headline result {big} {cap}.", b, "")
 
 
-# ------------------------------------------------------------- BUTTONS
-def icon(kind, x, y, col, T_IN="#0d1117"):
-    if kind == "mail":
-        return f'<g transform="translate({x} {y})" fill="none" stroke="{col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="2" width="22" height="16" rx="3"/><path d="M1 4l10 8 10-8"/></g>'
-    if kind == "in":
-        return (f'<g transform="translate({x} {y})"><rect width="22" height="22" rx="5" fill="{col}"/>'
-                f'<text x="11" y="17" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="800" fill="{T_IN}">in</text></g>')
-    if kind == "web":
-        return (f'<g transform="translate({x} {y})" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="9.5"/>'
-                f'<path d="M1.5 11h19"/><path d="M11 1.5c3.6 3.4 3.6 15.6 0 19M11 1.5c-3.6 3.4-3.6 15.6 0 19"/></g>')
-    if kind == "repo":
-        return f'<g transform="translate({x} {y})" fill="none" stroke="{col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6a2 2 0 012-2h5l2 3h9a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2z"/></g>'
-    return ""
+# ---------------------------------------------------------------- SKILLS MAP
+SKILLS = [
+    ("Languages", "L", "blue", ["Python", "SQL", "R", "Java", "C", "Kotlin"]),
+    ("Analysis", "A", "red", ["Cleaning", "SQL", "EDA", "Statistics", "Joins", "Excel", "Window fns", "Pivots"]),
+    ("Visualisation", "V", "amber", ["Power BI", "Streamlit", "Plotly", "Matplotlib", "Seaborn", "Excel"]),
+    ("ML and NLP", "M", "violet", ["scikit-learn", "Statsmodels", "KMeans", "PCA", "Holt-Winters", "SHAP", "TF-IDF", "spaCy"]),
+    ("Tools", "T", "teal", ["Pandas", "NumPy", "MySQL", "BigQuery", "GCP", "Git", "GitHub", "Jupyter"]),
+    ("Development", "D", "pink", ["Flask", "HTML", "CSS", "JavaScript", "APIs", "Android"]),
+]
+INTERCHANGE = [(0, 1, 1), (1, 2, 5)]  # (upper row, lower row, column)
 
 
-def button(t, label, kind, ic, w, h=48, small=False):
-    primary = kind == "primary"
-    fill = t["orange"] if primary else "none"
-    stroke = t["orange"] if primary else t["mut"]
-    txt = t["on_orange"] if primary else t["fg"]
-    r = h / 2
-    css = ".sh{animation:sh 5s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-90px) skewX(-20deg)}28%,100%{transform:translateX(" + str(w + 60) + "px) skewX(-20deg)}}"
-    fs = 14.5 if small else 17
-    if ic:
-        body = icon(ic, 22, (h - 22) / 2, txt, t["card"]) + f'<text x="56" y="{h/2+fs*.35:.1f}" font-family="{SANS}" font-size="{fs}" font-weight="700" fill="{txt}">{label}</text>'
-    else:
-        body = f'<text x="{w/2}" y="{h/2+fs*.35:.1f}" text-anchor="middle" font-family="{SANS}" font-size="{fs}" font-weight="650" fill="{txt}">{label}</text>'
-    shine_col = "#fff" if primary else t["blue"]
-    shine_op = ".35" if primary else ".16"
-    b = (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{r-1}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>'
-         f'<g clip-path="url(#bc)"><rect class="sh" x="0" y="-4" width="34" height="{h+8}" fill="{shine_col}" opacity="{shine_op}"/></g>{body}')
-    defs = f'<clipPath id="bc"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="{r-1}"/></clipPath>'
-    return svg(w, h, label, f"{label} button", css, b, defs)
+def skills(theme):
+    t = T[theme]
+    X0, DX, Y0, DY = 238, 88, 64, 66
+    H = Y0 + DY * 5 + 66
+    b = ""
+    ys = [Y0 + DY * r for r in range(len(SKILLS))]
+    skip = {(lo, col) for _, lo, col in INTERCHANGE}
+    for r, (name, letter, col, items) in enumerate(SKILLS):
+        y = ys[r]
+        x_end = X0 + DX * (len(items) - 1)
+        b += (f'<path class="ln" pathLength="1" style="animation-delay:{r*.12:.2f}s" d="M206 {y}H{x_end}" stroke="{t[col]}" '
+              f'stroke-width="8" stroke-linecap="butt" fill="none"/>')
+        b += f'<circle cx="34" cy="{y}" r="17" fill="{t[col]}"/>' + txt(34, y + 6, letter, 17, 800, t["panel"] if theme == "dark" else "#FFFFFF", "middle")
+        b += txt(62, y + 5.5, name, 15.5, 700, t["ink"])
+        for c_i, item in enumerate(items):
+            x = X0 + DX * c_i
+            if (r, c_i) not in skip:
+                b += f'<circle cx="{x}" cy="{y}" r="8.5" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.2"/>'
+            if (r, c_i) not in skip:
+                b += txt(x, y - 18, item, 13, 500, t["ink"], "middle")
+    for up, lo, c_i in INTERCHANGE:
+        x = X0 + DX * c_i
+        b += (f'<rect x="{x-10}" y="{ys[up]-10}" width="20" height="{ys[lo]-ys[up]+20}" rx="10" fill="{t["sf"]}" '
+              f'stroke="{t["ss"]}" stroke-width="3.2"/>')
+    b += txt(34, H - 16, "Where two lines meet, one skill serves both.", 13, 400, t["mut"])
+    return wrap(W, H, "Skills as a metro map",
+                "Six coloured lines for Languages, Analysis, Visualisation, ML and NLP, Tools and Development. SQL joins Languages and Analysis, and Excel joins Analysis and Visualisation.", b)
 
 
-
-# ---------------------------------------------------------------- MARQUEE
-def marquee(t):
-    W, H = 900, 112
-    rows = [["Python", "SQL", "Pandas", "NumPy", "scikit-learn", "Statsmodels", "Streamlit", "Plotly", "Power BI", "Excel", "Matplotlib"],
-            ["MySQL", "BigQuery", "GCP", "Flask", "spaCy", "SHAP", "TF-IDF", "KMeans · PCA", "Holt-Winters", "Git", "Jupyter"]]
-    cols = [t["blue"], t["orange"], t["green"], t["purple"]]
-    css = ""
-    b = []
-    for r, names in enumerate(rows):
-        x = 0
-        chips = []
-        for i, n in enumerate(names):
-            w = len(n) * 8.1 + 44
-            c = cols[(i + r) % 4]
-            chips.append((x, w, n, c))
-            x += w + 14
-        setw = x
-        g = []
-        for rep in range(2):
-            for (cx0, w, n, c) in chips:
-                xx = cx0 + rep * setw
-                g.append(f'<rect x="{xx:.1f}" y="0" width="{w:.1f}" height="34" rx="17" fill="{t["card"]}" stroke="{t["faint"]}"/>'
-                         f'<circle cx="{xx+18:.1f}" cy="17" r="4.5" fill="{c}"/>'
-                         f'<text x="{xx+30:.1f}" y="22" font-family="{SANS}" font-size="14" font-weight="600" fill="{t["fg"]}" '
-                         f'textLength="{len(n)*8.1:.1f}" lengthAdjust="spacing">{escape(n)}</text>')
-        frm, to = (0, -setw) if r == 0 else (-setw, 0)
-        css += kf(f"m{r}", [(0, f"transform:translateX({frm:.1f}px)"), (100, f"transform:translateX({to:.1f}px)")])
-        css += f".m{r}{{animation:m{r} {34 + r*6}s linear infinite}}"
-        b.append(f'<g transform="translate(0 {10 + r*48})"><g class="m{r}">{"".join(g)}</g></g>')
-    defs = ('<linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/>'
-            '<stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-            f'<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="url(#fd)"/></mask>')
-    return svg(W, H, "Tools and skills",
-               "Two rows of skill chips scrolling in opposite directions: Python, SQL, Pandas, NumPy, scikit-learn, Statsmodels, Streamlit, Plotly, Power BI, Excel, MySQL, BigQuery, GCP, Flask, spaCy, SHAP, TF-IDF, KMeans, Holt-Winters, Git and Jupyter.",
-               css, f'<g mask="url(#mk)">{"".join(b)}</g>', defs)
+# ---------------------------------------------------------------- JOURNEY
+STOPS = [  # title, org, date, kind
+    ("BCA (Hons.) begins", "Chinmaya Vishwa Vidyapeeth", "2024", "edu"),
+    ("Introduction to Python", "IBM Career Education", "Jan 2025", "cert"),
+    ("Remote Sensing Analytics", "ISRO, IIRS Dehradun", "Jun 2025", "cert"),
+    ("AI Intern", "AICTE, Edunet, IBM", "Jun to Jul 2025", "job"),
+    ("Data Analysis with LLMs", "VOIS virtual intern", "Sep to Oct 2025", "job"),
+    ("AI and ML Intern", "IICT", "Jun to Jul 2026", "job"),
+    ("BCA (Hons.) complete", "Chinmaya Vishwa Vidyapeeth", "Expected 2028", "edu"),
+]
+KIND = {"edu": ("blue", "Education"), "cert": ("amber", "Certification"), "job": ("teal", "Internship")}
 
 
-# ---------------------------------------------------------------- DIVIDER / FOOTER
-def divider(t):
-    W, H = 900, 36
-    d = f"M0 18H380L392 18 400 6 410 30 420 12 428 18H900"
-    css = "@keyframes tv{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.tv{stroke-dasharray:.09 .91;animation:tv 3.6s linear infinite}"
-    b = (f'<path d="{d}" fill="none" stroke="{t["faint"]}" stroke-width="2" stroke-linecap="round"/>'
-         f'<path class="tv" pathLength="1" d="{d}" fill="none" stroke="url(#dg)" stroke-width="3" stroke-linecap="round"/>')
-    defs = f'<linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="0" x2="900"><stop offset="0" stop-color="{t["blue"]}"/><stop offset=".5" stop-color="{t["orange"]}"/><stop offset="1" stop-color="{t["purple"]}"/></linearGradient>'
-    return svg(W, H, "Section divider", "An animated pulse line.", css, b, defs)
+def journey(theme):
+    t = T[theme]
+    H, Y = 296, 142
+    xs = [90 + i * (700 / 6) for i in range(7)]
+    b = (f'<path class="ln" pathLength="1" d="M{xs[0]:.1f} {Y}H{xs[5]:.1f}" stroke="{t["blue"]}" stroke-width="8" fill="none"/>'
+         f'<line x1="{xs[5]:.1f}" y1="{Y}" x2="{xs[6]:.1f}" y2="{Y}" stroke="{t["blue"]}" stroke-width="8" stroke-dasharray="3 11" stroke-linecap="round"/>')
+    for i, ((title, org, date, kind), x) in enumerate(zip(STOPS, xs)):
+        col = t[KIND[kind][0]]
+        up = i % 2 == 0
+        wmax = max(len(title) * 8, len(org) * 6.8)
+        anchor = "middle"
+        tx = x
+        if x - wmax / 2 < 10:
+            anchor, tx = "start", 24
+        elif x + wmax / 2 > W - 10:
+            anchor, tx = "end", W - 24
+        if up:
+            b += f'<line x1="{x:.1f}" y1="{Y-14}" x2="{x:.1f}" y2="{Y-34}" stroke="{col}" stroke-width="2.5"/>'
+            ty = Y - 98
+        else:
+            b += f'<line x1="{x:.1f}" y1="{Y+14}" x2="{x:.1f}" y2="{Y+34}" stroke="{col}" stroke-width="2.5"/>'
+            ty = Y + 56
+        b += txt(tx, ty, title, 14.5, 700, t["ink"], anchor) + txt(tx, ty + 19, org, 12.5, 400, t["mut"], anchor) + txt(tx, ty + 37, date, 12.5, 600, col, anchor)
+        b += f'<circle class="pop" style="animation-delay:{.5+i*.18:.2f}s" cx="{x:.1f}" cy="{Y}" r="11" fill="{t["sf"]}" stroke="{col}" stroke-width="5"/>'
+    lx = 30
+    for k, (c, name) in KIND.items():
+        b += f'<circle cx="{lx}" cy="{H-22}" r="6" fill="{t[c]}"/>' + txt(lx + 14, H - 17.5, name, 12.5, 400, t["mut"])
+        lx += 32 + len(name) * 7
+    b += txt(lx + 10, H - 17.5, "Dotted line: expected", 12.5, 400, t["mut"])
+    return wrap(W, H, "Education, certifications and internships as a route",
+                "A route from starting the BCA in 2024 through certifications and three internships to the expected completion in 2028.", b)
 
 
-def footer(t):
-    W, H = 900, 190
-    def wave(amp, ph, y0):
-        pts = []
-        for x in range(0, 1501, 25):
-            pts.append(f"{x},{y0 + amp*math.sin((x/300)*2*math.pi + ph):.1f}")
-        return "M" + "L".join(pts) + f"L1500,{H}L0,{H}Z"
-    css = ""
-    layers = [(14, 0, 118, t["blue"], .16, 12), (11, 2, 132, t["orange"], .18, 9), (8, 4, 148, t["purple"], .2, 15)]
-    b = []
-    for i, (amp, ph, y0, col, op, sp) in enumerate(layers):
-        css += kf(f"wv{i}", [(0, "transform:translateX(0)"), (100, "transform:translateX(-300px)")])
-        css += f".wv{i}{{animation:wv{i} {sp}s linear infinite}}"
-        b.append(f'<path class="wv{i}" d="{wave(amp, ph, y0)}" fill="{col}" opacity="{op}"/>')
-    css += "@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.fl{animation:fl 4s ease-in-out infinite}"
-    b.append(f'<g class="fl"><text x="450" y="62" text-anchor="middle" font-family="{SANS}" font-size="30" font-weight="800" letter-spacing="-.6" fill="{t["fg"]}">Let’s turn messy data into clear decisions.</text>'
-             f'<text x="450" y="92" text-anchor="middle" font-family="{SANS}" font-size="16" fill="{t["mut"]}">Open to data analyst internships. Say hello below.</text></g>')
-    return svg(W, H, "Let’s talk", "An animated wave under the line: Let’s turn messy data into clear decisions.", css, f'<g clip-path="url(#fc)">{"".join(b)}</g>',
-               f'<clipPath id="fc"><rect width="{W}" height="{H}"/></clipPath>')
+# ---------------------------------------------------------------- CONTACT BANNER + REPOS BUTTON
+def banner():
+    B = BOARD
+    H = 164
+    cols = [B["violet"], B["blue"], B["teal"], B["amber"], B["red"]]
+    b = f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs><rect width="{W}" height="{H}" rx="26" fill="{B["bg"]}"/>'
+    b += '<g clip-path="url(#c)">'
+    for i, c in enumerate(cols):
+        y = 62 + i * 10
+        b += f'<line x1="0" y1="{y}" x2="64" y2="{y}" stroke="{c}" stroke-width="7"/>'
+    b += '</g>'
+    b += f'<rect x="64" y="42" width="12" height="70" rx="6" fill="{B["ink"]}"/>'
+    b += txt(104, 82, "Let’s turn messy data into", 34, 800, B["ink"]) + txt(104, 122, "clear decisions.", 34, 800, B["amber"])
+    b += txt(104, 148, "Say hello, share a messy dataset, or ask about any project.", 15, 400, B["mut"])
+    return wrap(W, H, "Let’s turn messy data into clear decisions.", "Closing banner: five lines end at a terminus bar beside the sentence.", b, "")
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("hero", hero), ("marquee", marquee), ("divider", divider), ("footer", footer)):
-        for th, tt in T.items():
-            write(name, th, fn(tt))
-    for th, tt in T.items():
-        for c in CARDS:
-            write(f"card-{c['key']}", th, card(tt, c))
-        write("btn-email", th, button(tt, "Email me", "primary", "mail", 168))
-        write("btn-linkedin", th, button(tt, "LinkedIn", "ghost", "in", 158))
-        write("btn-portfolio", th, button(tt, "Portfolio", "ghost", "web", 168))
-        write("btn-repos", th, button(tt, "View all repositories", "ghost", "repo", 276))
-        for key, lab, w in (("projects", "Projects", 104), ("skills", "Skills", 88), ("experience", "Experience", 116), ("contact", "Contact", 98)):
-            write(f"nav-{key}", th, button(tt, lab, "ghost", None, w, h=36, small=True))
-    print("built", len(os.listdir(OUT)), "files")
+def repos_button():
+    B = BOARD
+    cols = [B["violet"], B["blue"], B["teal"], B["amber"], B["red"]]
+    b = f'<rect x="1.5" y="1.5" width="327" height="57" rx="28.5" fill="{B["bg"]}" stroke="{B["edge"]}" stroke-width="1.5"/>'
+    for i, c in enumerate(cols):
+        b += f'<line x1="26" y1="{19+i*5.5:.1f}" x2="66" y2="{19+i*5.5:.1f}" stroke="{c}" stroke-width="3.2" stroke-linecap="round"/>'
+    b += f'<rect x="66" y="14" width="9" height="32" rx="4.5" fill="{B["ink"]}"/>'
+    b += txt(90, 36.5, "View all repositories", 17, 800, B["ink"])
+    b += f'<path d="M290 30h16m-6-7l7 7-7 7" stroke="{B["amber"]}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    return wrap(330, 60, "View all repositories", "Button that opens the full list of repositories.", b, "")
 
 
+# ---------------------------------------------------------------- TICKETS (single theme, light paper)
+PAPER, INK, MUT, EDGE = "#F4F8FF", "#10244A", "#53648A", "#C3D1EA"
+RED, BLUE, AMB, TEAL, VIO = "#E0393E", "#2D6BEA", "#F0A100", "#0E9F88", "#7C4DD6"
+
+
+def shadow(path_d):
+    return f'<path d="{path_d}" transform="translate(2 4)" fill="#0B1630" opacity=".16"/>'
+
+
+def ticket_email():
+    b = ('<defs><pattern id="air" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+         f'<rect width="8" height="16" fill="{RED}"/><rect x="8" width="8" height="16" fill="{BLUE}"/></pattern>'
+         '<path id="arc" d="M182 60A18 18 0 0 1 218 60"/></defs>')
+    b += '<g transform="rotate(-1.6 150 70)">'
+    b += '<rect x="10" y="14" width="284" height="120" rx="8" fill="#0B1630" opacity=".16"/>'
+    b += f'<rect x="8" y="10" width="284" height="120" rx="8" fill="url(#air)"/>'
+    b += f'<rect x="15" y="17" width="270" height="106" rx="3" fill="{PAPER}"/>'
+    b += txt(30, 46, "Write to me", 21, 800, INK) + txt(30, 63, "by air mail", 11.5, 400, RED, extra='font-style="italic"')
+    for k in range(4):
+        y = 40 + k * 9
+        b += f'<path d="M132 {y}q8 -5 16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="{INK}" stroke-opacity=".32" stroke-width="1.6" fill="none"/>'
+    b += f'<circle cx="200" cy="60" r="25" fill="{PAPER}" fill-opacity=".85" stroke="{INK}" stroke-opacity=".55" stroke-width="2"/>'
+    b += (f'<text font-family="{FONT}" font-size="7.6" font-weight="700" fill="{INK}" fill-opacity=".7" letter-spacing=".9">'
+          '<textPath href="#arc" startOffset="50%" text-anchor="middle">THRISSUR</textPath></text>')
+    b += txt(200, 66, "KL", 13, 800, INK, "middle", 'fill-opacity=".7"')
+    b += f'<rect x="238" y="24" width="38" height="46" fill="{VIO}"/><rect x="238" y="24" width="38" height="46" fill="none" stroke="{PAPER}" stroke-width="3.5" stroke-dasharray="3 3"/>'
+    b += f'<path d="M244 58l8-10 7 5 11-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    b += txt(257, 66, "DATA", 7.5, 800, "#fff", "middle", 'letter-spacing=".8"')
+    b += txt(30, 89, "Parvathy M", 17, 800, INK) + txt(30, 105, "parvathym155@gmail.com", 13.5, 600, BLUE) + txt(30, 118, "Thrissur, Kerala, India", 11.5, 400, MUT)
+    b += '</g>'
+    return wrap(300, 140, "Email Parvathy", "An addressed airmail envelope with a stamp and a Thrissur postmark. Opens an email to parvathym155@gmail.com.", b, "")
+
+
+def ticket_pass():
+    b = '<g transform="rotate(1.4 150 70)">'
+    card = "M8 22Q8 10 20 10H280Q292 10 292 22V118Q292 130 280 130H20Q8 130 8 118Z"
+    b += shadow(card)
+    b += f'<rect x="136" y="-6" width="28" height="30" fill="#1D4FB8"/>'
+    b += f'<path d="{card}" fill="{PAPER}"/><path d="M8 22Q8 10 20 10H280Q292 10 292 22V44H8Z" fill="{BLUE}"/>'
+    b += f'<rect x="128" y="16" width="44" height="9" rx="4.5" fill="{PAPER}" stroke="#1D4FB8" stroke-width="1.5"/>'
+    b += txt(24, 37, "Let’s connect", 13, 800, "#fff") + txt(276, 37, "LinkedIn", 13, 600, "#fff", "end", 'fill-opacity=".9"')
+    b += f'<circle cx="62" cy="87" r="30" fill="{INK}"/><circle cx="62" cy="87" r="30" fill="none" stroke="{AMB}" stroke-width="3" stroke-dasharray="2 5"/>'
+    b += txt(62, 96, "PM", 25, 800, "#fff", "middle", 'letter-spacing="-.5"')
+    b += txt(108, 78, "Parvathy M", 21, 800, INK) + txt(108, 97, "Aspiring Data Analyst", 13, 400, MUT)
+    b += f'<rect x="108" y="105" width="150" height="19" rx="9.5" fill="{BLUE}" fill-opacity=".12"/>' + txt(118, 118.5, "in/parvathym155", 13, 800, BLUE)
+    b += '</g>'
+    return wrap(300, 140, "Connect on LinkedIn", "A lanyard visitor pass for Parvathy M that opens the LinkedIn profile in/parvathym155.", b, "")
+
+
+def ticket_portfolio():
+    rnd = random.Random(7)
+    d = ("M8 18Q8 10 16 10H205a9 9 0 0 0 18 0H284Q292 10 292 18V122Q292 130 284 130H223a9 9 0 0 0 -18 0H16Q8 130 8 122Z")
+    b = f'<defs><clipPath id="tk"><path d="{d}"/></clipPath></defs><g transform="rotate(-1 150 70)">' + shadow(d)
+    b += f'<path d="{d}" fill="{PAPER}"/><rect x="8" y="10" width="14" height="120" fill="{AMB}" clip-path="url(#tk)"/>'
+    b += f'<line x1="214" y1="24" x2="214" y2="116" stroke="{INK}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>'
+    b += txt(38, 52, "Portfolio", 28, 800, INK) + txt(38, 73, "Browse every project", 13.5, 400, MUT)
+    b += txt(38, 100, "FROM", 9, 700, MUT, extra='letter-spacing="1.2"') + txt(38, 116, "Raw data", 14, 800, INK)
+    b += f'<path d="M104 111h26m-5 -5l5 5l-5 5" stroke="{TEAL}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    b += txt(142, 100, "TO", 9, 700, MUT, extra='letter-spacing="1.2"') + txt(142, 116, "Insight", 14, 800, INK)
+    b += txt(253, 30, "ADMIT ONE", 8.5, 800, MUT, "middle", 'letter-spacing="1.4"')
+    x = 229
+    for i in range(14):
+        wd = rnd.choice([2, 2, 3, 4]); h = 16 + i * 2.2 + rnd.randint(0, 9)
+        b += f'<rect x="{x}" y="{112-h:.1f}" width="{wd}" height="{h:.1f}" fill="{INK}"/>'
+        x += wd + 2
+    b += '</g>'
+    return wrap(300, 140, "Open the portfolio", "A perforated admit-one ticket from Raw data to Insight with a barcode drawn as a rising bar chart.", b, "")
+
+
+# ---------------------------------------------------------------- build
 if __name__ == "__main__":
-    main()
+    for th in T:
+        write(f"hero-{th}", hero(th))
+        write(f"divider-{th}", divider(th))
+        write(f"skills-{th}", skills(th))
+        write(f"journey-{th}", journey(th))
+        for i, (slug, *_r) in enumerate(NAV):
+            write(f"nav-{slug}-{th}", nav(th, i))
+    for slug, letter, col, title, sub, route, big, cap, _url in PROJECTS:
+        write(slug, board_row(letter, col, title, sub, route, big, cap))
+    write("banner", banner())
+    write("btn-repos", repos_button())
+    write("ticket-email", ticket_email())
+    write("ticket-linkedin", ticket_pass())
+    write("ticket-portfolio", ticket_portfolio())
+    print("wrote", len(os.listdir("assets")), "files to assets/")

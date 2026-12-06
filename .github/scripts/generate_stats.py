@@ -1,5 +1,6 @@
-"""Builds transparent light and dark stats cards (assets/stats-dark.svg and assets/stats-light.svg)
-from the public GitHub API. No extra packages needed.
+"""Builds the GitHub activity card (assets/stats-dark.svg and assets/stats-light.svg)
+from the public GitHub API, in the same metro-map style as the rest of the profile.
+No extra packages needed.
 
 Usage: python generate_stats.py <github-username> [--offline]
 """
@@ -9,10 +10,10 @@ from datetime import datetime
 from xml.sax.saxutils import escape
 
 THEMES = {
-    "dark":  dict(fg="#E6EDF3", mut="#8B949E", faint="#30363D", seg=["#58A6FF", "#FF8A4C", "#3FB950", "#A371F7", "#8B949E"]),
-    "light": dict(fg="#1F2328", mut="#59636E", faint="#D0D7DE", seg=["#0969DA", "#E8590C", "#1A7F37", "#8250DF", "#59636E"]),
+    "dark":  dict(ink="#EAF0FF", mut="#9FB0D6", sf="#0D1117", ss="#EAF0FF", seg=["#4C8DFF", "#FF5A5F", "#19C3A6", "#FFB020", "#A26BFF"]),
+    "light": dict(ink="#10244A", mut="#4F6086", sf="#FFFFFF", ss="#10244A", seg=["#2D6BEA", "#E0393E", "#0E9F88", "#E58A00", "#7C4DD6"]),
 }
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif"
+FONT = "'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif"
 
 
 def api(path):
@@ -33,34 +34,47 @@ def collect(user):
     return {"repos": count, "langs": langs.most_common(5), "last_push": last_push}
 
 
+def text(x, y, s, size, wt, fill, anchor="start"):
+    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{wt}" '
+            f'fill="{fill}" text-anchor="{anchor}">{escape(str(s))}</text>')
+
+
 def render(data, t):
-    W, H = 640, 170
+    W, H = 880, 160
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
          f'<title id="t">GitHub activity summary</title><desc id="d">{data["repos"]} public repositories and their main languages.</desc>',
-         '<style>.seg{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}'
-         '@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.seg{animation:none}}</style>']
-    o.append(f'<text x="2" y="42" font-family="{SANS}" font-size="34" font-weight="700" letter-spacing="-.5" fill="{t["fg"]}">{data["repos"]} public repositories</text>')
+         '<style>.seg{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.35,.7,.2,1) both}'
+         '@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}'
+         '@media (prefers-reduced-motion:reduce){.seg{animation:none}}</style>']
+    o.append(text(4, 84, data["repos"], 84, 800, t["ink"]))
+    num_w = 50 * len(str(data["repos"])) + 14
+    o.append(text(num_w, 54, "public", 19, 700, t["ink"]))
+    o.append(text(num_w, 78, "repositories", 19, 700, t["ink"]))
     if data.get("last_push"):
         dt = datetime.strptime(data["last_push"], "%Y-%m-%dT%H:%M:%SZ")
-        sub = "Most recent push on " + dt.strftime("%d %b %Y").lstrip("0")
+        sub = "Latest push " + dt.strftime("%d %b %Y").lstrip("0")
     else:
         sub = data.get("note", "")
-    o.append(f'<text x="2" y="70" font-family="{SANS}" font-size="18" fill="{t["mut"]}">{escape(sub)}</text>')
+    o.append(text(4, 120, sub, 14, 400, t["mut"]))
     langs = data.get("langs") or []
+    x0, x1, y = 360, 860, 62
     if langs:
         total = sum(n for _, n in langs)
-        x0, x1, y = 2, 636, 92
+        o.append(text(x0, 34, "Main languages across my repositories", 14, 400, t["mut"]))
         x, lx = x0, x0
         for i, (name, n) in enumerate(langs):
             w = (x1 - x0) * n / total
             c = t["seg"][i % 5]
-            o.append(f'<rect class="seg" style="animation-delay:{i*0.12:.2f}s" x="{x:.1f}" y="{y}" width="{max(w-3,2):.1f}" height="10" rx="5" fill="{c}"/>')
+            o.append(f'<path class="seg" pathLength="1" style="animation-delay:{i*.15:.2f}s" d="M{x:.1f} {y}H{x+max(w-8,6):.1f}" '
+                     f'stroke="{c}" stroke-width="10" fill="none"/>')
+            o.append(f'<circle cx="{x+5:.1f}" cy="{y}" r="8" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3"/>')
             x += w
-            o.append(f'<circle cx="{lx+5:.1f}" cy="{y+34}" r="5" fill="{c}"/>')
-            o.append(f'<text x="{lx+16:.1f}" y="{y+40}" font-family="{SANS}" font-size="16" fill="{t["fg"]}">{escape(name)} <tspan fill="{t["mut"]}">{n}</tspan></text>')
-            lx += 16 + len(f"{name} {n}") * 8.4 + 22
+            o.append(f'<circle cx="{lx+6:.1f}" cy="{y+50}" r="6" fill="{c}"/>')
+            o.append(text(lx + 18, y + 55, f"{name} {n}", 14, 600, t["ink"]))
+            lx += 30 + len(f"{name} {n}") * 8
     else:
-        o.append(f'<text x="2" y="124" font-family="{SANS}" font-size="16" fill="{t["mut"]}">The language breakdown appears after the first automatic update.</text>')
+        o.append(f'<path d="M{x0} {y}H{x1}" stroke="{t["seg"][0]}" stroke-width="10" stroke-dasharray="3 14" stroke-linecap="round" fill="none"/>')
+        o.append(text(x0, y + 44, "The language breakdown appears after the first automatic update.", 14, 400, t["mut"]))
     o.append("</svg>")
     return "\n".join(o)
 
