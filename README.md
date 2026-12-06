@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M, Aspiring Data Analyst. A metro map where five coloured lines run together through the stations Raw data, Clean, Explore and Model to the terminus Decision." width="100%"></picture>
 
-<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="24%"></picture></a><a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="24%"></picture></a><a href="#experience"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-experience-dark.svg"><img src="assets/nav-experience-light.svg" alt="Experience" width="24%"></picture></a><a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="24%"></picture></a>
+<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="24%"></picture></a><a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="24%"></picture></a><a href="#education-and-training"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-education-and-training-dark.svg"><img src="assets/nav-education-and-training-light.svg" alt="Education and Training" width="24%"></picture></a><a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="24%"></picture></a>
 
 <a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
 <a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
@@ -16,7 +16,7 @@
 | **Works with** | Data cleaning, exploratory analysis, SQL, dashboards and reporting, applied machine learning |
 | **Core stack** | SQL (MySQL), Python (Pandas, NumPy, scikit-learn), Streamlit, Plotly, Power BI, Excel |
 | **Education** | BCA (Hons.), AI and Data Science, Chinmaya Vishwa Vidyapeeth, Ernakulam (expected 2028) |
-| **Experience** | 4 internships and 3 certifications, including ISRO-IIRS and IBM |
+| **Training** | 4 internships and 3 certifications, including ISRO-IIRS and IBM |
 | **Based in** | Thrissur, Kerala, India |
 
 <div align="center">
@@ -117,29 +117,7 @@ Across my projects, the same habits show up:
 
 </div>
 
-<details>
-<summary><b>Full skills list</b></summary>
-
-<br>
-
-| | |
-|---|---|
-| **Languages** | Python, SQL (MySQL), R, Java, C, Kotlin |
-| **Data analysis** | Data cleaning and preprocessing, EDA, statistical analysis, SQL (joins, subqueries, window functions), Excel (VLOOKUP, INDEX/MATCH, SUMIFS/COUNTIFS, pivot tables) |
-| **Visualisation and dashboards** | Power BI, Streamlit, Plotly, Matplotlib, Seaborn |
-| **Machine learning and NLP** | scikit-learn, Statsmodels, classification, clustering (KMeans, PCA), time-series forecasting (Holt-Winters), anomaly detection, feature engineering, SHAP, TF-IDF, spaCy, Sentence Transformers |
-| **Tools and platforms** | Pandas, NumPy, MySQL and MySQL Workbench, Google BigQuery, GCP, Git, GitHub, Jupyter |
-| **Development** | Flask, HTML, CSS, JavaScript, API integration, Android (Jetpack Compose) |
-
-</details>
-
-## Experience
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" alt="A route from starting the BCA in 2024, through the IBM Python course in January 2025, ISRO-IIRS remote sensing in June 2025, the AI internship in June to July 2025, the VOIS internship in September to October 2025 and the IICT AI and ML internship in June to July 2026, to the expected BCA completion in 2028." width="100%"></picture>
-
-</div>
+## Education and Training
 
 ### Internships
 

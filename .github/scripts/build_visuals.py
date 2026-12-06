@@ -125,7 +125,7 @@ def hero(theme):
 
 
 # ---------------------------------------------------------------- NAV
-NAV = [("projects", "Projects", "blue"), ("skills", "Skills", "teal"), ("experience", "Experience", "amber"), ("contact", "Contact", "pink")]
+NAV = [("projects", "Projects", "blue"), ("skills", "Skills", "teal"), ("education-and-training", "Education", "amber"), ("contact", "Contact", "pink")]
 
 
 def nav(theme, i):
@@ -382,7 +382,6 @@ if __name__ == "__main__":
         write(f"hero-{th}", hero(th))
         write(f"divider-{th}", divider(th))
         write(f"skills-{th}", skills(th))
-        write(f"journey-{th}", journey(th))
         for i, (slug, *_r) in enumerate(NAV):
             write(f"nav-{slug}-{th}", nav(th, i))
     for slug, letter, col, title, sub, route, big, cap, _url in PROJECTS:
