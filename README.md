@@ -1,110 +1,130 @@
-![Parvathy M, Aspiring Data Analyst](assets/banner.svg)
+![Parvathy M, Aspiring Data Analyst](assets/hero-dark.svg#gh-dark-mode-only)
+![Parvathy M, Aspiring Data Analyst](assets/hero-light.svg#gh-light-mode-only)
 
-*I turn messy data into clear, useful answers.*
+**Data analyst in training, focused on fraud analytics, forecasting and NLP.**
 
-[<img src="assets/status.svg" alt="Open to work" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-email.svg" alt="Email" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-linkedin.svg" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
-[<img src="assets/btn-repos.svg" alt="Repositories" height="44">](https://github.com/ParvathyM155?tab=repositories)
+I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build end-to-end analytics projects, from messy source data through SQL and Python analysis to models and dashboards, and I check every result against a baseline before I trust it.
 
-I'm a BCA (Hons.) student in AI and Data Science, and I'm looking for a **data analyst internship or entry-level role**. The part of analytics I enjoy most is the unglamorous part: untangling inconsistent data, finding the question worth asking, and explaining the answer so someone can act on it.
+[<img src="assets/status-dark.svg#gh-dark-mode-only" alt="Open to work" height="44"><img src="assets/status-light.svg#gh-light-mode-only" alt="Open to work" height="44">](mailto:parvathym133@gmail.com)
+[<img src="assets/btn-email-dark.svg#gh-dark-mode-only" alt="Email" height="44"><img src="assets/btn-email-light.svg#gh-light-mode-only" alt="Email" height="44">](mailto:parvathym133@gmail.com)
+[<img src="assets/btn-linkedin-dark.svg#gh-dark-mode-only" alt="LinkedIn" height="44"><img src="assets/btn-linkedin-light.svg#gh-light-mode-only" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
+[<img src="assets/btn-repos-dark.svg#gh-dark-mode-only" alt="Repositories" height="44"><img src="assets/btn-repos-light.svg#gh-light-mode-only" alt="Repositories" height="44">](https://github.com/ParvathyM155?tab=repositories)
 
-![How I approach a data problem, written as a SQL query](assets/query.svg)
+## Highlights
 
-![At a glance](assets/h-about.svg)
+![200K transactions screened for fraud, 12 fraud patterns found with SQL alone, 73K retail transactions analysed, 98.4% phishing detection accuracy](assets/kpi-dark.svg#gh-dark-mode-only)
+![200K transactions screened for fraud, 12 fraud patterns found with SQL alone, 73K retail transactions analysed, 98.4% phishing detection accuracy](assets/kpi-light.svg#gh-light-mode-only)
 
 | | |
 |---|---|
-| **Looking for** | Data analyst internships and entry-level roles |
-| **Interested in** | Fraud and anomaly detection, applied NLP, forecasting, data storytelling |
-| **Studying** | BCA (Hons.) in Artificial Intelligence and Data Science, Chinmaya Vishwa Vidyapeeth (expected 2028) |
-| **Strongest with** | SQL (window functions, subqueries), Python (Pandas, scikit-learn), Streamlit and Plotly dashboards |
-| **Based in** | Thrissur, Kerala, India |
+| **Target role** | Data Analyst (internship or entry-level) |
+| **Focus areas** | Fraud and anomaly detection, applied NLP, forecasting, data storytelling |
+| **Education** | BCA (Hons.), Artificial Intelligence and Data Science, Chinmaya Vishwa Vidyapeeth, Ernakulam (expected 2028) |
+| **Core stack** | SQL (MySQL), Python (Pandas, NumPy, scikit-learn), Streamlit, Plotly, Power BI, Excel |
+| **Experience** | 4 internships, plus ISRO-IIRS geodata analytics and IBM programs |
+| **Location** | Thrissur, Kerala, India |
 
-![Selected work](assets/h-work.svg)
+## Featured projects
 
-![RedFlag, fraud detection in pure SQL](assets/c-redflag.svg)
+### RedFlag: fraud detection engine in pure SQL
+`MySQL` `window functions` `correlated subqueries`
 
-Can fraud be caught with SQL alone, with no Python and no ML libraries? I analysed **200,000 simulated fintech transactions** and detected **12 distinct fraud patterns**, including velocity fraud, card testing, money-mule chains, and merchant collusion, using window functions (`LAG`, `ROW_NUMBER`), correlated subqueries, and `GROUP BY / HAVING`. [View the code](https://github.com/ParvathyM155/redflag-sql)
+![A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain](assets/c-net-dark.svg#gh-dark-mode-only)
+![A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain](assets/c-net-light.svg#gh-light-mode-only)
 
-![Retail Forecasting, drivers and a 6-month forecast](assets/c-retail.svg)
+- **Problem:** detect fraud in a large transaction set using SQL alone, with no Python and no ML libraries.
+- **Approach:** rule-based detection over 200,000 simulated fintech transactions, using `GROUP BY / HAVING`, correlated subqueries, and window functions (`LAG`, `ROW_NUMBER`).
+- **Result:** surfaced **12 distinct fraud patterns**, including velocity fraud, card testing, money-mule chains, and merchant collusion.
 
-What actually drives revenue, and what comes next? After cleaning **73,000 transactions** across 8 stores, I tested whether promotions really moved sales (they did not) and found that category mix and unit price matter far more. I then built a 6-month Holt-Winters forecast benchmarked against a seasonal-naive baseline, grouped the stores into 3 behavioural segments with KMeans and PCA, and shipped a Streamlit dashboard. [View the code](https://github.com/ParvathyM155/retail-sales-forecasting)
+[View the code](https://github.com/ParvathyM155/redflag-sql)
 
-![Phishing Detector, NLP on 82,486 emails](assets/c-phishing.svg)
+### Retail sales analytics and forecasting
+`Python` `Pandas` `Statsmodels` `scikit-learn` `Streamlit` `Plotly`
 
-Can text and metadata reliably flag a phishing email? I combined TF-IDF features with URL-count and message-length signals across **82,486 emails** and compared four classifiers on accuracy, precision, recall, and F1. The best model, a Random Forest, reached **98.4% accuracy** and was checked with a live prediction on an unseen phishing email. [View the code](https://github.com/ParvathyM155/phishing-email-detection)
+![Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold](assets/c-bars-dark.svg#gh-dark-mode-only)
+![Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold](assets/c-bars-light.svg#gh-light-mode-only)
 
-![Project Reviewer, README scoring with NLP](assets/c-reviewer.svg)
+- **Problem:** find out what actually drives revenue across 8 stores, and forecast the next six months.
+- **Approach:** cleaned 73,000 transactions over two years (mixed date formats, net revenue validated against the discount formula), ran a regression-based driver analysis, forecast with Holt-Winters against a seasonal-naive baseline, and segmented stores into 3 behavioural groups with KMeans and PCA.
+- **Result:** promotions and discount depth had **no measurable effect on units sold**, while category mix and unit price drove revenue far more. Delivered as an interactive Streamlit dashboard with region, category, and date filters and KPI cards.
 
-How would a recruiter judge a README? This Streamlit app reads a repository through the GitHub API and scores its README on professionalism, hiring appeal, and ATS keyword strength, with Plotly visuals. The scores in the animation above are sample output. [View the code](https://github.com/ParvathyM155/AI-Github-Project-Reviewer)
+[View the code](https://github.com/ParvathyM155/retail-sales-forecasting)
+
+### Phishing email detection with NLP
+`Python` `scikit-learn` `TF-IDF`
+
+![Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email](assets/c-gauge-dark.svg#gh-dark-mode-only)
+![Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email](assets/c-gauge-light.svg#gh-light-mode-only)
+
+- **Problem:** classify emails as phishing or legitimate.
+- **Approach:** combined TF-IDF text features with URL-count and message-length metadata across 82,486 emails, then trained and compared Logistic Regression, Random Forest, Naive Bayes, and a Neural Network on accuracy, precision, recall, and F1.
+- **Result:** the Random Forest reached **98.41% accuracy**, and a live prediction demo returned 96% confidence on an unseen phishing email.
+
+[View the code](https://github.com/ParvathyM155/phishing-email-detection)
+
+### AI GitHub Project Reviewer
+`Python` `TextBlob` `GitHub API` `Streamlit` `Plotly`
+
+![A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output](assets/c-radar-dark.svg#gh-dark-mode-only)
+![A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output](assets/c-radar-light.svg#gh-light-mode-only)
+
+- **Problem:** give developers recruiter-style feedback on how a project README reads.
+- **Approach:** pulled READMEs through the GitHub API and scored them with rule-based NLP (TextBlob) on professionalism, hiring appeal, and ATS keyword strength.
+- **Result:** a deployed Streamlit app with Plotly visualisations. The radar above shows sample output.
+
+[View the code](https://github.com/ParvathyM155/AI-Github-Project-Reviewer)
 
 <details>
 <summary><b>More projects</b></summary>
 
 - [Netflix Data Exploration](https://github.com/ParvathyM155/Netflix_Data_Exploration): EDA on ~8,800 titles, a TF-IDF recommendation engine, and a live Streamlit dashboard
-- [Fake News Detection](https://github.com/ParvathyM155/fake-news-detection): a text-classification pipeline with TF-IDF, embeddings, KNN, and Logistic Regression built from scratch in NumPy
+- [Fake News Detection](https://github.com/ParvathyM155/fake-news-detection): a text-classification pipeline with TF-IDF, embeddings, KNN, and Logistic Regression implemented from scratch in NumPy
 - [Salary Prediction](https://github.com/ParvathyM155/Salary_Prediction_Using_Machine_Learning): a Gradient Boosting classifier on census data (~87% accuracy, 0.92 ROC-AUC)
-- [SpendDNA](https://github.com/ParvathyM155/SpendDNA--Transaction_Analysis): messy UPI and bank transactions turned into a spending-personality report
+- [SpendDNA](https://github.com/ParvathyM155/SpendDNA--Transaction_Analysis): UPI and bank transaction analysis with anomaly detection, built with pandas and NumPy only
+- [Airbnb NYC Listings EDA](https://github.com/ParvathyM155/Event_Data_Analysis_Project): data cleaning and eight charts, published as a project website
+- [Bangalore Tech Salary Decoder](https://github.com/ParvathyM155/Salary_Decoder): skill premiums and pay-gap analysis across 1,000 professionals
 - [BigQuery Release Notes Explorer](https://github.com/ParvathyM155/bigquery-release-explorer): a Flask and GCP dashboard with live search and filtering
 
 </details>
 
-![What my data told me](assets/h-found.svg)
+## How I work
 
-![Three findings from my projects: discounts did not move units sold, from-scratch embeddings matched TF-IDF accuracy and trained about 38x faster, and 12 fraud patterns were found with SQL alone](assets/findings.svg)
+- **Benchmark first.** The Holt-Winters forecast was judged against a seasonal-naive baseline, and my from-scratch models were measured against scikit-learn's.
+- **Validate the data.** I checked net revenue against the discount formula and resolved mixed date formats before drawing any conclusion.
+- **Test assumptions.** Rather than assume promotions lift sales, I ran a driver analysis and reported what it showed.
+- **Ship something usable.** Most projects end as a dashboard, a report, or a live demo, not just a notebook.
 
-![How I work](assets/h-how.svg)
+## Skills
 
-- **I benchmark before I celebrate.** The Holt-Winters forecast was judged against a seasonal-naive baseline, and my from-scratch models were measured against scikit-learn's.
-- **I check the numbers before analysing them.** I validated net revenue against the discount formula and resolved mixed date formats before drawing any conclusion.
-- **I test the assumption.** Instead of assuming promotions boost sales, I ran a regression-based driver analysis and reported what it showed.
-- **I finish with something people can use.** Most projects end as a dashboard, a report, or a live demo, not just a notebook.
+![A grid of skills against projects, with a dot wherever a skill was used](assets/skills-dark.svg#gh-dark-mode-only)
+![A grid of skills against projects, with a dot wherever a skill was used](assets/skills-light.svg#gh-light-mode-only)
 
-![Skills, with proof](assets/h-skills.svg)
+| | |
+|---|---|
+| **Data analysis** | SQL (MySQL: joins, subqueries, window functions), Python (Pandas, NumPy), Excel (VLOOKUP, INDEX/MATCH, SUMIFS, pivot tables), EDA, statistical analysis |
+| **Machine learning and NLP** | scikit-learn, Statsmodels, classification, clustering (KMeans, PCA), time-series forecasting (Holt-Winters), anomaly detection, TF-IDF, spaCy, SHAP |
+| **Visualisation and apps** | Streamlit, Plotly, Matplotlib, Seaborn, Power BI, Flask |
+| **Platforms and tools** | MySQL, Google BigQuery, Google Cloud Platform, Git, GitHub, Jupyter |
 
-![A grid of skills against projects, with a dot wherever a skill was used](assets/skills.svg)
+## Experience
 
-![Python](https://img.shields.io/badge/Python-18245C?style=for-the-badge&logo=python&logoColor=FFD84D)
-![MySQL](https://img.shields.io/badge/MySQL-18245C?style=for-the-badge&logo=mysql&logoColor=FFD84D)
-![BigQuery](https://img.shields.io/badge/BigQuery-18245C?style=for-the-badge&logo=googlebigquery&logoColor=FFD84D)
-![Pandas](https://img.shields.io/badge/Pandas-18245C?style=for-the-badge&logo=pandas&logoColor=FFD84D)
-![NumPy](https://img.shields.io/badge/NumPy-18245C?style=for-the-badge&logo=numpy&logoColor=FFD84D)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-18245C?style=for-the-badge&logo=scikitlearn&logoColor=FFD84D)
-![Plotly](https://img.shields.io/badge/Plotly-18245C?style=for-the-badge&logo=plotly&logoColor=FFD84D)
-![Streamlit](https://img.shields.io/badge/Streamlit-18245C?style=for-the-badge&logo=streamlit&logoColor=FFD84D)
-![Power BI](https://img.shields.io/badge/Power_BI-18245C?style=for-the-badge&logo=powerbi&logoColor=FFD84D)
-![Excel](https://img.shields.io/badge/Excel-18245C?style=for-the-badge&logo=microsoftexcel&logoColor=FFD84D)
-![Jupyter](https://img.shields.io/badge/Jupyter-18245C?style=for-the-badge&logo=jupyter&logoColor=FFD84D)
-![Git](https://img.shields.io/badge/Git-18245C?style=for-the-badge&logo=git&logoColor=FFD84D)
+| Role | Organisation | Period |
+|---|---|---|
+| AI and Machine Learning summer internship | Indian Institute of Computing and Technology | Jun to Jul 2026 |
+| Data analytics internship (Job Bridge Initiative) | Unlox with Finsentsis | |
+| Conversational Data Analysis with LLMs (virtual internship) | VOIS with AICTE, Vodafone Idea Foundation and Edunet Foundation | Sep to Oct 2025 |
+| Artificial Intelligence internship | AICTE and Edunet Foundation with IBM SkillsBuild | Jun to Jul 2025 |
 
-I also work with R, Java, Flask, Statsmodels, spaCy, and SHAP.
+**Certifications:** Remote Sensing Data Analytics in Crop Production Forecasting (ISRO-IIRS, Jun 2025) · AI/ML for Geodata Analytics (ISRO-IIRS) · Watson Services, Rapid AI Development (IBM, Sep 2025) · Introduction to Python (IBM, Jan 2025)
 
-![Experience](assets/h-journey.svg)
+## GitHub activity
 
-![Internships and certifications shown as a git log, newest first](assets/journey.svg)
+![GitHub activity summary](assets/stats-dark.svg#gh-dark-mode-only)
+![GitHub activity summary](assets/stats-light.svg#gh-light-mode-only)
 
-<details>
-<summary><b>The same list as plain text</b></summary>
+## Contact
 
-- AI and Machine Learning summer internship, Indian Institute of Computing and Technology (Jun to Jul 2026)
-- Data analytics internship (Job Bridge Initiative, Unlox Edge certification), Unlox with Finsentsis
-- Conversational Data Analysis with LLMs, VOIS with AICTE, Vodafone Idea Foundation and Edunet Foundation (Sep to Oct 2025)
-- Watson Services, Rapid AI Development, IBM Career Education Program (Sep 2025)
-- Artificial Intelligence internship, 6 weeks, AICTE and Edunet Foundation with IBM SkillsBuild (Jun to Jul 2025)
-- Remote Sensing Data Analytics in Crop Production Forecasting, ISRO, Indian Institute of Remote Sensing (Jun 2025)
-- AI/ML for Geodata Analytics, IIRS, ISRO, Dehradun
-- Introduction to Python, IBM Career Education Program (Jan 2025)
+I'm open to data analyst internships and entry-level roles. The fastest way to reach me is by email or LinkedIn.
 
-</details>
-
-![Activity](assets/h-activity.svg)
-
-![GitHub activity summary](assets/stats.svg)
-
-<br/>
-
-![Got a messy dataset? I would like to see it.](assets/outro.svg)
-
-[<img src="assets/btn-email.svg" alt="Email" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-linkedin.svg" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
+[<img src="assets/btn-email-dark.svg#gh-dark-mode-only" alt="Email" height="44"><img src="assets/btn-email-light.svg#gh-light-mode-only" alt="Email" height="44">](mailto:parvathym133@gmail.com)
+[<img src="assets/btn-linkedin-dark.svg#gh-dark-mode-only" alt="LinkedIn" height="44"><img src="assets/btn-linkedin-light.svg#gh-light-mode-only" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
