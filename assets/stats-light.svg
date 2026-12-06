@@ -1,29 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 160" width="880" height="160" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 200" width="880" height="200" role="img" aria-labelledby="t d">
 <title id="t">GitHub activity summary</title><desc id="d">17 public repositories and their main languages.</desc>
-<style>.seg{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.35,.7,.2,1) both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.seg{animation:none}}</style>
-<text x="4" y="84" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="84" font-weight="800" fill="#10244A" text-anchor="start">17</text>
-<text x="114" y="54" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="19" font-weight="700" fill="#10244A" text-anchor="start">public</text>
-<text x="114" y="78" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="19" font-weight="700" fill="#10244A" text-anchor="start">repositories</text>
-<text x="4" y="120" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#4F6086" text-anchor="start">Latest push 6 Dec 2026</text>
-<text x="360" y="34" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="400" fill="#4F6086" text-anchor="start">Main languages across my repositories</text>
-<path class="seg" pathLength="1" style="animation-delay:0.00s" d="M360.0 62H675.5" stroke="#2D6BEA" stroke-width="10" fill="none"/>
-<circle cx="365.0" cy="62" r="8" fill="#FFFFFF" stroke="#10244A" stroke-width="3"/>
-<circle cx="366.0" cy="112" r="6" fill="#2D6BEA"/>
-<text x="378" y="117" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#10244A" text-anchor="start">Jupyter Notebook 11</text>
-<path class="seg" pathLength="1" style="animation-delay:0.15s" d="M683.5 62H734.4" stroke="#E0393E" stroke-width="10" fill="none"/>
-<circle cx="688.5" cy="62" r="8" fill="#FFFFFF" stroke="#10244A" stroke-width="3"/>
-<circle cx="548.0" cy="112" r="6" fill="#E0393E"/>
-<text x="560" y="117" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#10244A" text-anchor="start">Other 2</text>
-<path class="seg" pathLength="1" style="animation-delay:0.30s" d="M742.4 62H793.2" stroke="#0E9F88" stroke-width="10" fill="none"/>
-<circle cx="747.4" cy="62" r="8" fill="#FFFFFF" stroke="#10244A" stroke-width="3"/>
-<circle cx="634.0" cy="112" r="6" fill="#0E9F88"/>
-<text x="646" y="117" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#10244A" text-anchor="start">Python 2</text>
-<path class="seg" pathLength="1" style="animation-delay:0.45s" d="M801.2 62H822.6" stroke="#E58A00" stroke-width="10" fill="none"/>
-<circle cx="806.2" cy="62" r="8" fill="#FFFFFF" stroke="#10244A" stroke-width="3"/>
-<circle cx="728.0" cy="112" r="6" fill="#E58A00"/>
-<text x="740" y="117" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#10244A" text-anchor="start">SQL 1</text>
-<path class="seg" pathLength="1" style="animation-delay:0.60s" d="M830.6 62H852.0" stroke="#7C4DD6" stroke-width="10" fill="none"/>
-<circle cx="835.6" cy="62" r="8" fill="#FFFFFF" stroke="#10244A" stroke-width="3"/>
-<circle cx="798.0" cy="112" r="6" fill="#7C4DD6"/>
-<text x="810" y="117" font-family="'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif" font-size="14" font-weight="600" fill="#10244A" text-anchor="start">HTML 1</text>
+<defs><filter id="s" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5A4B8A" flood-opacity=".22"/></filter></defs>
+<style>@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}.b{transform-box:fill-box;transform-origin:left;animation:g 1.2s cubic-bezier(.3,.7,.2,1) both}@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>
+<rect x="12" y="12" width="856" height="166" rx="26" fill="#FFFFFF" fill-opacity=".80" filter="url(#s)"/>
+<rect x="12.5" y="12.5" width="855" height="165" rx="25.5" fill="none" stroke="#1E1838" stroke-opacity=".10"/>
+<text x="46" y="106" font-family="Georgia,'Times New Roman',serif" font-size="70" font-weight="700" fill="#1E1838" text-anchor="start">17</text>
+<text x="144" y="74" font-family="Georgia,'Times New Roman',serif" font-size="18" font-weight="700" fill="#1E1838" text-anchor="start">public</text>
+<text x="144" y="98" font-family="Georgia,'Times New Roman',serif" font-size="18" font-weight="700" fill="#1E1838" text-anchor="start">repositories</text>
+<text x="48" y="136" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#675F88" text-anchor="start">Updates automatically every few hours</text>
+<text x="380" y="46" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#675F88" text-anchor="start">Main languages across my repositories</text>
+<rect x="380" y="62" width="456" height="14" rx="7" fill="#4B5FE0" fill-opacity=".25"/>
+<text x="380" y="108" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#675F88" text-anchor="start">The language breakdown appears after the first automatic update.</text>
 </svg>

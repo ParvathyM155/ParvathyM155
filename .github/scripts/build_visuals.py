@@ -1,91 +1,104 @@
 #!/usr/bin/env python3
-"""Builds the metro-map visuals for the profile README into assets/.
-Pure standard library. Run from the repo root:  python .github/scripts/build_visuals.py
-Edit the CONTENT section to change names, links, skills or milestones, then re-run.
+"""Builds every SVG used by the profile README into assets/.
+Pure standard library.  Run from the repo root:  python .github/scripts/build_visuals.py
+To restyle everything, edit the PALETTE block below and run it again.
 """
-import math, os, random
+import math, os
 from xml.sax.saxutils import escape as esc
 
 W = 880
-FONT = "'Helvetica Neue',Helvetica,Arial,'Segoe UI',Roboto,sans-serif"
+SERIF = "Georgia,'Times New Roman',serif"
+SANS = "'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
-# ---------------------------------------------------------------- tokens
-T = {
-    "dark": dict(panel="#13234A", ink="#EAF0FF", mut="#9FB0D6", faint="#2C4278", sf="#13234A", ss="#EAF0FF",
-                 grid="#FFFFFF", gop=".05",
-                 red="#FF5A5F", amber="#FFB020", teal="#19C3A6", blue="#4C8DFF", violet="#A26BFF", pink="#FF5FA2"),
-    "light": dict(panel="#F1F5FC", ink="#10244A", mut="#4F6086", faint="#C3D1EA", sf="#FFFFFF", ss="#10244A",
-                  grid="#10244A", gop=".06",
-                  red="#E0393E", amber="#E58A00", teal="#0E9F88", blue="#2D6BEA", violet="#7C4DD6", pink="#D6307C"),
+# ------------------------------------------------------------------ PALETTE (edit me)
+PALETTE = {
+    "dark": dict(bg1="#17122E", bg2="#0C1A33", ink="#F6F2FF", mut="#ABA5C9", panel="#FFFFFF", pop=".075",
+                 line="#FFFFFF", lop=".16", shadow="#000000", shop=".42", bar="#FFFFFF", barop=".06",
+                 coral="#FF7B8C", apricot="#FFB46B", mint="#4EDDB2", peri="#93A4FF", rose="#FF7CC0", win="#241E48"),
+    "light": dict(bg1="#FFF4F1", bg2="#ECF0FF", ink="#1E1838", mut="#675F88", panel="#FFFFFF", pop=".80",
+                  line="#1E1838", lop=".10", shadow="#5A4B8A", shop=".25", bar="#1E1838", barop=".05",
+                  coral="#E5445A", apricot="#E08418", mint="#0C9F78", peri="#4B5FE0", rose="#D6368F", win="#FFFFFF"),
 }
-BOARD = dict(bg="#0E1A38", edge="#2A4075", tile="#1B2D5B", ink="#F4F7FF", mut="#9FB0D6", amber="#FFC247",
-             red="#FF5A5F", teal="#19C3A6", blue="#4C8DFF", violet="#A26BFF", pink="#FF5FA2")
-
 CSS = ("@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}"
-       "@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}"
        "@keyframes fade{from{opacity:0}to{opacity:1}}"
-       ".ln{stroke-dasharray:1;animation:draw 1.5s cubic-bezier(.35,.7,.2,1) both}"
-       ".pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}"
-       ".fd{animation:fade .7s ease both}"
-       "@media (prefers-reduced-motion:reduce){.ln,.pop,.fd{animation:none}}")
+       "@keyframes fl{from{transform:translateY(-4px)}to{transform:translateY(5px)}}"
+       ".ln{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.35,.7,.2,1) .4s both}"
+       ".fd{animation:fade 1.2s ease 1.2s both}"
+       ".fl{animation:fl 6s ease-in-out infinite alternate}"
+       "@media (prefers-reduced-motion:reduce){.ln,.fd,.fl{animation:none}}")
 
 
-# ---------------------------------------------------------------- helpers
+# ------------------------------------------------------------------ helpers
 def wrap(w, h, title, desc, body, css=CSS):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">'
             f'<title id="t">{esc(title)}</title><desc id="d">{esc(desc)}</desc><style>{css}</style>{body}</svg>')
 
 
-def txt(x, y, s, size=14, wt=400, fill="#000", anchor="start", extra=""):
-    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{wt}" '
+def txt(x, y, s, size=14, wt=400, fill="#000", anchor="start", fam=SANS, extra=""):
+    return (f'<text x="{x}" y="{y}" font-family="{fam}" font-size="{size}" font-weight="{wt}" '
             f'fill="{fill}" text-anchor="{anchor}" {extra}>{esc(s)}</text>')
 
 
-def unit(a, b):
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    n = math.hypot(dx, dy)
-    return dx / n, dy / n
+def defs(p, uid=""):
+    return (f'<defs><linearGradient id="bg{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["bg1"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>'
+            + "".join(f'<radialGradient id="g{n}{uid}"><stop offset="0" stop-color="{p[c]}" stop-opacity=".5"/><stop offset="1" stop-color="{p[c]}" stop-opacity="0"/></radialGradient>'
+                      for n, c in (("A", "coral"), ("B", "mint"), ("C", "peri")))
+            + f'<filter id="sh{uid}" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="{p["shadow"]}" flood-opacity="{p["shop"]}"/></filter>'
+            f'<filter id="ss{uid}" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="{p["shadow"]}" flood-opacity="{float(p["shop"])*.8:.2f}"/></filter></defs>')
 
 
-def offset_pts(pts, d):
-    segs = [unit(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
-    out = []
-    for i, p in enumerate(pts):
-        if i in (0, len(pts) - 1):
-            u = segs[0] if i == 0 else segs[-1]
-            out.append((p[0] + u[1] * d, p[1] - u[0] * d))
-        else:
-            u1, u2 = segs[i - 1], segs[i]
-            n1, n2 = (u1[1], -u1[0]), (u2[1], -u2[0])
-            k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1])
-            out.append((p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k))
-    return out
+def backdrop(p, w, h, rx=30, glows=True, uid=""):
+    s = f'<clipPath id="cp{uid}"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath><rect width="{w}" height="{h}" rx="{rx}" fill="url(#bg{uid})"/>'
+    if glows:
+        s += (f'<g clip-path="url(#cp{uid})"><circle cx="90" cy="40" r="300" fill="url(#gA{uid})"/><circle cx="{w-60}" cy="{h+30}" r="330" fill="url(#gB{uid})"/>'
+              f'<circle cx="{w-30}" cy="20" r="240" fill="url(#gC{uid})"/></g>')
+    return s + f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{rx-.75}" fill="none" stroke="{p["line"]}" stroke-opacity="{p["lop"]}" stroke-width="1.5"/>'
 
 
-def rounded_path(pts, d, R=56):
-    """Parallel line at signed offset d (positive = left of travel) with concentric rounded bends."""
-    o = offset_pts(pts, d)
-    cmd = [f"M{o[0][0]:.1f} {o[0][1]:.1f}"]
-    for i in range(1, len(o) - 1):
-        u1, u2 = unit(o[i - 1], o[i]), unit(o[i], o[i + 1])
-        cross = u1[0] * u2[1] - u1[1] * u2[0]
-        th = math.acos(max(-1, min(1, u1[0] * u2[0] + u1[1] * u2[1])))
-        r = R + d if cross > 0 else R - d
-        t = r * math.tan(th / 2)
-        a = (o[i][0] - u1[0] * t, o[i][1] - u1[1] * t)
-        b = (o[i][0] + u2[0] * t, o[i][1] + u2[1] * t)
-        cmd.append(f"L{a[0]:.1f} {a[1]:.1f}Q{o[i][0]:.1f} {o[i][1]:.1f} {b[0]:.1f} {b[1]:.1f}")
-    cmd.append(f"L{o[-1][0]:.1f} {o[-1][1]:.1f}")
-    return "".join(cmd)
+def glass(p, x, y, w, h, rx=16, shadow="sh", uid=""):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{p["panel"]}" fill-opacity="{p["pop"]}" filter="url(#{shadow}{uid})"/>'
+            f'<rect x="{x+.5}" y="{y+.5}" width="{w-1}" height="{h-1}" rx="{rx-.5}" fill="none" stroke="{p["line"]}" stroke-opacity="{p["lop"]}"/>')
 
 
-def panel(t, w, h, rx=24, grid=True):
-    s = (f'<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="{rx}"/></clipPath></defs>'
-         f'<rect width="{w}" height="{h}" rx="{rx}" fill="{t["panel"]}"/>')
-    if grid:
-        g = "".join(f'M{x} 0V{h}' for x in range(40, w, 40)) + "".join(f'M0 {y}H{w}' for y in range(40, h, 40))
-        s += f'<path d="{g}" stroke="{t["grid"]}" stroke-opacity="{t["gop"]}" stroke-width="1" clip-path="url(#c)" fill="none"/>'
-    return s
+def window(p, x, y, w, h, title, body, rot=0, dur=6, delay=0, uid=""):
+    cx, cy = x + w / 2, y + h / 2
+    b = f'<g transform="rotate({rot} {cx} {cy})"><g class="fl" style="animation-duration:{dur}s;animation-delay:{delay}s">'
+    b += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{p["win"]}" filter="url(#sh{uid})"/>'
+          f'<rect x="{x+.5}" y="{y+.5}" width="{w-1}" height="{h-1}" rx="15.5" fill="none" stroke="{p["line"]}" stroke-opacity="{p["lop"]}"/>')
+    b += f'<path d="M{x} {y+30}V{y+16}a16 16 0 0 1 16 -16H{x+w-16}a16 16 0 0 1 16 16V{y+30}Z" fill="{p["bar"]}" fill-opacity="{p["barop"]}"/>'
+    for i, c in enumerate(("#FF5F57", "#FEBC2E", "#28C840")):
+        b += f'<circle cx="{x+16+i*14}" cy="{y+15}" r="4.2" fill="{c}"/>'
+    b += txt(x + 68, y + 19, title, 11, 600, p["mut"])
+    b += f'<g transform="translate({x} {y})">{body}</g></g></g>'
+    return b
+
+
+def smooth(pts):
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(len(pts) - 1):
+        p0 = pts[max(i - 1, 0)]; p1 = pts[i]; p2 = pts[i + 1]; p3 = pts[min(i + 2, len(pts) - 1)]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+    return d
+
+
+def series(n, x0, x1, y0, y1, a=0, b=None):
+    """Seasonal-looking demo series mapped to pixel space (higher value = higher on screen)."""
+    b = n if b is None else b
+    pts = []
+    for i in range(a, b):
+        v = .46 + .13 * math.sin(i * .62) + .011 * i + .035 * math.sin(i * 1.7)
+        pts.append((x0 + (x1 - x0) * i / (n - 1), y1 - (y1 - y0) * min(v, 1)))
+    return pts
+
+
+def chip(p, x, y, label, color, size=13):
+    w = len(label) * size * .56 + 38
+    return (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="32" rx="16" fill="{p["panel"]}" fill-opacity="{float(p["pop"])*1.1:.2f}"/>'
+            f'<rect x="{x+.5}" y="{y+.5}" width="{w-1:.0f}" height="31" rx="15.5" fill="none" stroke="{p["line"]}" stroke-opacity="{p["lop"]}"/>'
+            f'<circle cx="{x+17}" cy="{y+16}" r="4.5" fill="{color}"/>' + txt(x + 29, y + 21, label, size, 600, p["ink"])), w
 
 
 def write(name, svg):
@@ -94,339 +107,387 @@ def write(name, svg):
         f.write(svg)
 
 
-# ---------------------------------------------------------------- HERO
+# ------------------------------------------------------------------ HERO
+def sql_lines(p):
+    K, F, N, M = p["coral"], p["apricot"], p["mint"], p["mut"]
+    I = p["ink"]
+    return [
+        [("SELECT", K), (" card_id, amount,", I)],
+        [("  ", I), ("LAG", F), ("(amount) ", I), ("OVER", K), (" (", I)],
+        [("    ", I), ("PARTITION BY", K), (" card_id", I)],
+        [("    ", I), ("ORDER BY", K), (" ts", I)],
+        [("  ) ", I), ("AS", K), (" prev_amount", I)],
+        [("FROM", K), (" transactions", I)],
+        [("WHERE", K), (" amount > ", I), ("5", N), (" * prev_amount;", I)],
+    ]
+
+
 def hero(theme):
-    t = T[theme]
-    cols = [t["violet"], t["blue"], t["teal"], t["amber"], t["red"]]  # top to bottom
-    H = 420
-    P = [(-30, 346), (190, 346), (250, 286), (560, 286), (660, 186), (846, 186)]
-    b = panel(t, W, H, 28)
-    lines = ""
-    for i, c in enumerate(cols):
-        d = (2 - i) * 12
-        lines += (f'<path class="ln" pathLength="1" style="animation-delay:{i*.14:.2f}s" d="{rounded_path(P, d)}" '
-                  f'fill="none" stroke="{c}" stroke-width="9" stroke-linecap="butt"/>')
-    b += f'<g clip-path="url(#c)">{lines}</g>'
-    stops = [(95, 346, "Raw data"), (330, 286, "Clean"), (480, 286, "Explore"), (740, 186, "Model")]
-    for k, (x, y, name) in enumerate(stops):
-        dl = 1.0 + k * .22
-        b += (f'<rect class="pop" style="animation-delay:{dl:.2f}s" x="{x-10}" y="{y-34}" width="20" height="68" rx="10" '
-              f'fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>')
-        b += txt(x, y + 54, name, 15, 700, t["ink"], "middle", f'class="fd" style="animation-delay:{dl+.2:.2f}s"')
-    b += (f'<rect class="pop" style="animation-delay:1.9s" x="840" y="150" width="13" height="72" rx="6.5" fill="{t["ink"]}"/>')
-    b += txt(872, 240, "Decision", 15, 700, t["ink"], "end", 'class="fd" style="animation-delay:2.1s"')
-    b += txt(48, 138, "Parvathy M", 78, 800, t["ink"], extra='letter-spacing="-2.5"')
-    b += txt(50, 184, "Aspiring Data Analyst", 28, 700, t["blue"])
-    b += txt(50, 218, "BCA (Hons.) student in AI and Data Science", 16, 400, t["mut"])
-    b += txt(50, 240, "Thrissur, Kerala, India", 16, 400, t["mut"])
-    b += f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="27.5" fill="none" stroke="{t["faint"]}" stroke-width="1.5"/>'
-    return wrap(W, H, "Parvathy M, Aspiring Data Analyst",
-                "A metro map in which five coloured lines run together through the stations Raw data, Clean, Explore and Model to the terminus Decision.", b)
+    p = PALETTE[theme]
+    H = 480
+    b = defs(p) + backdrop(p, W, H)
+    # left column
+    b += (f'<path d="M62 84a6 6 0 1 1 12 0c0 5-6 11-6 11s-6-6-6-11z" fill="{p["coral"]}"/><circle cx="68" cy="84" r="2.2" fill="{p["bg1"]}"/>'
+          + txt(84, 90, "THRISSUR, KERALA", 12, 700, p["apricot"], extra='letter-spacing="2.6"'))
+    b += txt(60, 166, "Parvathy M", 64, 700, p["ink"], fam=SERIF, extra='letter-spacing="-1.5"')
+    b += txt(62, 214, "I turn messy data into clear,", 25, 400, p["ink"], fam=SERIF, extra='font-style="italic"')
+    b += txt(62, 246, "useful answers.", 25, 400, p["apricot"], fam=SERIF, extra='font-style="italic"')
+    cols = [p["coral"], p["peri"], p["mint"], p["apricot"], p["rose"], p["mint"]]
+    rows = [["Data Analytics", "Machine Learning", "NLP"], ["SQL", "Forecasting", "Dashboards"]]
+    k = 0
+    for r, row in enumerate(rows):
+        x = 60
+        for lab in row:
+            c, w_ = chip(p, x, 296 + r * 44, lab, cols[k], 12.5); b += c; x += w_ + 8; k += 1
+    b += txt(62, 418, "Fraud detection, forecasting, NLP and dashboards.", 13.5, 400, p["mut"])
+    # --- window A: forecast chart
+    wa, ha = 372, 200
+    act = series(36, 24, wa - 24, 84, ha - 22, 0, 24)
+    fc = series(36, 24, wa - 24, 84, ha - 22, 23, 36)
+    band = "".join(f"{x:.1f},{y-6-(i*1.6):.1f} " for i, (x, y) in enumerate(fc)) + "".join(f"{x:.1f},{y+6+(i*1.6):.1f} " for i, (x, y) in reversed(list(enumerate(fc))))
+    ca = "".join(f'<line x1="24" y1="{74+i*30}" x2="{wa-24}" y2="{74+i*30}" stroke="{p["line"]}" stroke-opacity=".09"/>' for i in range(4))
+    ca += f'<line x1="{fc[0][0]:.1f}" y1="68" x2="{fc[0][0]:.1f}" y2="{ha-14}" stroke="{p["line"]}" stroke-opacity=".22" stroke-dasharray="3 4"/>'
+    ca += f'<polygon class="fd" points="{band}" fill="{p["apricot"]}" fill-opacity=".22"/>'
+    ca += f'<path class="ln" pathLength="1" d="{smooth(act)}" fill="none" stroke="{p["peri"]}" stroke-width="3" stroke-linecap="round"/>'
+    ca += f'<path class="fd" d="{smooth(fc)}" fill="none" stroke="{p["apricot"]}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>'
+    ca += f'<circle class="fd" cx="{fc[0][0]:.1f}" cy="{fc[0][1]:.1f}" r="5" fill="{p["win"]}" stroke="{p["peri"]}" stroke-width="3"/>'
+    ca += f'<circle cx="28" cy="50" r="4" fill="{p["peri"]}"/>' + txt(38, 54, "Actual", 11.5, 600, p["ink"]) + f'<circle cx="86" cy="50" r="4" fill="{p["apricot"]}"/>' + txt(96, 54, "Forecast", 11.5, 600, p["ink"])
+    ca += txt(wa - 24, ha - 10, "6 months ahead", 11.5, 400, p["mut"], "end")
+    b += window(p, 466, 70, wa, ha, "sales_forecast", ca, -1.5, 7, 0)
+    # --- window B: SQL
+    wb, hb = 268, 166
+    cb = ""
+    for i, segs in enumerate(sql_lines(p)):
+        ts = "".join(f'<tspan fill="{c}">{esc(s)}</tspan>' for s, c in segs)
+        cb += f'<text x="16" y="{52+i*16}" font-family="{MONO}" font-size="11.5" xml:space="preserve">{ts}</text>'
+    b += window(p, 448, 262, wb, hb, "fraud_rules.sql", cb, -2.5, 6, .8)
+    # --- window C: neural net
+    wc, hc = 176, 168
+    layers = [3, 4, 2]
+    xs = [32, wc / 2, wc - 32]
+    pos = [[(xs[i], 56 + (n_ - 1) * -0 + (k - (n_ - 1) / 2) * 24 + 22) for k in range(n_)] for i, n_ in enumerate(layers)]
+    cc = ""
+    for i in range(2):
+        for a in pos[i]:
+            for c_ in pos[i + 1]:
+                cc += f'<line x1="{a[0]:.0f}" y1="{a[1]:.0f}" x2="{c_[0]:.0f}" y2="{c_[1]:.0f}" stroke="{p["line"]}" stroke-opacity=".16"/>'
+    hl = [pos[0][1], pos[1][2], pos[2][0]]
+    cc += f'<polyline points="{" ".join(f"{x:.0f},{y:.0f}" for x, y in hl)}" fill="none" stroke="{p["mint"]}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+    for i, L in enumerate(pos):
+        for (x, y) in L:
+            on = (x, y) in hl
+            cc += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6.5" fill="{p["mint"] if on else p["bg1"]}" stroke="{p["mint"] if on else p["peri"]}" stroke-width="2.2"/>'
+    cc += txt(wc / 2, hc - 30, "Random Forest", 12.5, 700, p["ink"], "middle") + txt(wc / 2, hc - 13, "98.41% accuracy", 12, 600, p["mint"], "middle")
+    b += window(p, 696, 268, wc, hc, "classifier", cc, 3, 8, 1.4)
+    # --- window D: NLP
+    wd, hd = 176, 96
+    cd = (f'<rect x="10" y="39" width="49" height="21" rx="6" fill="{p["coral"]}" fill-opacity=".30"/><rect x="92" y="39" width="56" height="21" rx="6" fill="{p["coral"]}" fill-opacity=".30"/>'
+          + txt(14, 54, "Verify", 12, 700, p["ink"]) + txt(64, 54, "your", 12, 400, p["mut"]) + txt(96, 54, "account", 12, 700, p["ink"]) + txt(153, 54, "now", 12, 400, p["mut"])
+          + f'<rect x="10" y="68" width="78" height="20" rx="10" fill="{p["coral"]}"/>' + txt(49, 82, "PHISHING", 10.5, 800, "#FFFFFF", "middle", extra='letter-spacing="1"'))
+    b += window(p, 700, 22, wd, hd, "email_scan", cd, 3, 5, .4)
+    return wrap(W, H, "Parvathy M, data analytics, machine learning and NLP",
+                "Portrait banner: the name Parvathy M with the line I turn messy data into clear, useful answers, field tags for Data Analytics, Machine Learning, NLP, SQL, Forecasting and Dashboards, and floating windows showing a sales forecast chart, a SQL fraud rule, a neural-network classifier and a phishing-email scan.", b)
 
 
-# ---------------------------------------------------------------- NAV
-NAV = [("projects", "Projects", "blue"), ("skills", "Skills", "teal"), ("education-and-training", "Education", "amber"), ("contact", "Contact", "pink")]
+
+# ------------------------------------------------------------------ glyphs and icon tiles
+def glyph(name, c="#FFFFFF"):
+    st = f'fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
+    if name == "chart":
+        return (f'<rect x="-15" y="-14" width="30" height="28" rx="5" {st}/><path d="M-15 -6H15" {st}/>'
+                f'<rect x="-9" y="1" width="4.5" height="7" rx="1" fill="{c}"/><rect x="-2.2" y="-3" width="4.5" height="11" rx="1" fill="{c}"/><rect x="4.5" y="-7" width="4.5" height="15" rx="1" fill="{c}"/>')
+    if name == "sparkle":
+        sp = "M0 -14C1.5 -5 5 -1.5 14 0C5 1.5 1.5 5 0 14C-1.5 5 -5 1.5 -14 0C-5 -1.5 -1.5 -5 0 -14Z"
+        return f'<path d="{sp}" fill="{c}"/><path d="{sp}" transform="translate(11 -11) scale(.38)" fill="{c}"/>'
+    if name == "cap":
+        return (f'<path d="M0 -13L17 -5L0 3L-17 -5Z" fill="{c}"/><path d="M-10 1V9C-5 14 5 14 10 9V1" {st}/><path d="M17 -5V8" {st}/>')
+    if name == "mail":
+        return f'<rect x="-15" y="-11" width="30" height="22" rx="5" {st}/><path d="M-14 -8L0 3L14 -8" {st}/>'
+    if name == "fork":
+        return (f'<path d="M0 15V3M0 3L-11 -7M0 3V-11M0 3L11 -7" {st}/>'
+                f'<circle cx="-11" cy="-9" r="3.2" fill="{c}"/><circle cx="0" cy="-13" r="3.2" fill="{c}"/><circle cx="11" cy="-9" r="3.2" fill="{c}"/>')
+    if name == "check":
+        return f'<circle cx="-2" cy="-2" r="10" {st}/><path d="M5.5 5.5L14 14" {st}/><path d="M-7 -2L-3 2L3 -6" {st}/>'
+    if name == "compare":
+        return (f'<path d="M-15 14H15" {st}/><rect x="-12" y="-2" width="9" height="12" rx="2" fill="{c}" fill-opacity=".45" stroke="{c}" stroke-width="2.4"/>'
+                f'<rect x="3" y="-13" width="9" height="23" rx="2" fill="{c}"/>')
+    if name == "globe":
+        return (f'<circle r="14" {st}/><ellipse rx="5.5" ry="14" {st}/><path d="M-14 0H14" {st}/>')
+    if name == "in":
+        return f'<text x="0" y="9" font-family="{SANS}" font-size="25" font-weight="800" fill="{c}" text-anchor="middle">in</text>'
+    return ""
+
+
+def icon_tile(p, x, y, size, g1, g2, name, uid, shid="ss"):
+    r = size * .30
+    gid = f"ig{uid}"
+    s = (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{g1}"/><stop offset="1" stop-color="{g2}"/></linearGradient>'
+         f'<clipPath id="ic{uid}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}"/></clipPath></defs>')
+    s += f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}" fill="url(#{gid})" filter="url(#{shid})"/>'
+    s += (f'<g clip-path="url(#ic{uid})"><ellipse cx="{x+size/2}" cy="{y-size*.1}" rx="{size*.75}" ry="{size*.55}" fill="#FFFFFF" fill-opacity=".22"/></g>'
+          f'<rect x="{x+.5}" y="{y+.5}" width="{size-1}" height="{size-1}" rx="{r}" fill="none" stroke="#FFFFFF" stroke-opacity=".35"/>')
+    sc = size / 68
+    s += f'<g transform="translate({x+size/2} {y+size/2}) scale({sc:.3f})">{glyph(name)}</g>'
+    return s
+
+
+NAV = [("projects", "Projects", "coral", "apricot", "chart"), ("skills", "Skills", "mint", "peri", "sparkle"),
+       ("training", "Education", "peri", "rose", "cap"), ("contact", "Contact", "rose", "coral", "mail")]
 
 
 def nav(theme, i):
-    t = T[theme]
-    slug, label, col = NAV[i]
-    x0 = 110 if i == 0 else 0
-    x1 = 110 if i == len(NAV) - 1 else 220
-    b = f'<line x1="{x0}" y1="30" x2="{x1}" y2="30" stroke="{t[col]}" stroke-width="10"/>'
-    b += f'<circle cx="110" cy="30" r="13" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="4"/>'
-    b += txt(110, 72, label, 18, 700, t["ink"], "middle")
-    return wrap(220, 88, f"Go to {label}", f"A station on the line that jumps to the {label} section.", b, "")
+    p = PALETTE[theme]
+    slug, label, a, b_, g = NAV[i]
+    body = defs(p) + icon_tile(p, 66, 14, 68, p[a], p[b_], g, "n")
+    body += txt(100, 118, label, 16, 700, p["ink"], "middle")
+    return wrap(200, 132, f"Go to {label}", f"Icon button that jumps to the {label} section.", body, "")
 
 
-# ---------------------------------------------------------------- DIVIDER
 def divider(theme):
-    t = T[theme]
-    cols = [t["violet"], t["blue"], t["teal"], t["amber"], t["red"]]
-    b = (f'<defs><linearGradient id="g"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/>'
-         f'<stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-         f'<mask id="m"><rect width="{W}" height="36" fill="url(#g)"/></mask></defs><g mask="url(#m)">')
-    for i, c in enumerate(cols):
-        b += f'<line x1="0" y1="{9+i*4.5:.1f}" x2="{W}" y2="{9+i*4.5:.1f}" stroke="{c}" stroke-width="3"/>'
-    b += f'</g><rect x="{W/2-8}" y="1" width="16" height="34" rx="8" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3"/>'
-    return wrap(W, 36, "Section divider", "Five thin coloured lines pass through a single station.", b, "")
+    p = PALETTE[theme]
+    b = (f'<defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="{p["coral"]}" stop-opacity="0"/><stop offset=".25" stop-color="{p["coral"]}"/>'
+         f'<stop offset=".5" stop-color="{p["apricot"]}"/><stop offset=".75" stop-color="{p["mint"]}"/><stop offset="1" stop-color="{p["mint"]}" stop-opacity="0"/></linearGradient></defs>'
+         f'<rect x="0" y="11" width="{W}" height="2.5" rx="1.25" fill="url(#dg)"/>'
+         f'<path d="M{W/2} 2l9 10.2-9 10.2-9-10.2z" fill="{p["apricot"]}"/><path d="M{W/2} 6.5l5 5.7-5 5.7-5-5.7z" fill="{p["bg1"]}"/>')
+    return wrap(W, 24, "Section divider", "A thin gradient line with a diamond in the middle.", b, "")
 
 
-# ---------------------------------------------------------------- PROJECT BOARD ROWS
-PROJECTS = [
-    ("row-redflag", "R", "red", "RedFlag", "Fraud detection in pure SQL",
-     ("Transactions", "Window functions", "Fraud flags"), "12", "fraud patterns found", "https://github.com/ParvathyM155/redflag-sql"),
-    ("row-sales", "S", "teal", "Sales forecasting", "Retail analytics, 8 stores",
-     ("Sales data", "Holt-Winters", "Forecast"), "73K", "transactions cleaned", "https://github.com/ParvathyM155/retail-sales-forecasting"),
-    ("row-phishing", "P", "violet", "Phishing detection", "NLP classification of emails",
-     ("Emails", "Random Forest", "Verdict"), "98.41%", "accuracy on 82,486 emails", "https://github.com/ParvathyM155/phishing-email-detection"),
-    ("row-reviewer", "A", "blue", "Project Reviewer", "Recruiter-style README scoring",
-     ("README", "NLP scoring", "Score"), "3", "scores per README", "https://github.com/ParvathyM155/AI-Github-Project-Reviewer"),
+# ------------------------------------------------------------------ project cards
+CARDS = [
+    ("redflag", "RedFlag", "Fraud detection in pure SQL", "12", "fraud patterns", "MySQL, window functions", "coral", "https://github.com/ParvathyM155/redflag-sql"),
+    ("sales", "Sales forecasting", "Retail analytics across 8 stores", "73K", "transactions cleaned", "Pandas, Streamlit", "mint", "https://github.com/ParvathyM155/retail-sales-forecasting"),
+    ("phishing", "Phishing detection", "NLP classification of emails", "98.41%", "accuracy", "TF-IDF, Random Forest", "peri", "https://github.com/ParvathyM155/phishing-email-detection"),
+    ("reviewer", "Project Reviewer", "Recruiter-style README scoring", "3", "scores per README", "NLP, GitHub API", "apricot", "https://github.com/ParvathyM155/AI-Github-Project-Reviewer"),
+]
+CW, CH = 436, 318
+
+
+def vis_redflag(p):
+    nodes = [(54, 118), (110, 60), (110, 150), (176, 100), (236, 52), (250, 140), (312, 96), (366, 58), (372, 138), (170, 28), (300, 28)]
+    edges = [(0, 1), (0, 2), (1, 3), (2, 3), (3, 4), (3, 5), (5, 6), (4, 6), (6, 7), (6, 8), (1, 9), (4, 10)]
+    chain = [(0, 1), (1, 3), (3, 5), (5, 6), (6, 8)]
+    s = "".join(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]+12}" x2="{nodes[b][0]}" y2="{nodes[b][1]+12}" stroke="{p["line"]}" stroke-opacity=".2" stroke-width="1.6"/>' for a, b in edges)
+    s += "".join(f'<line x1="{nodes[a][0]}" y1="{nodes[a][1]+12}" x2="{nodes[b][0]}" y2="{nodes[b][1]+12}" stroke="{p["coral"]}" stroke-width="3.4" stroke-linecap="round"/>' for a, b in chain)
+    for i, (x, y) in enumerate(nodes):
+        hot = any(i in e for e in chain)
+        if hot:
+            s += f'<circle cx="{x}" cy="{y+12}" r="15" fill="{p["coral"]}" fill-opacity=".2"/>'
+        s += f'<circle cx="{x}" cy="{y+12}" r="{8 if hot else 6}" fill="{p["coral"] if hot else p["win"]}" stroke="{p["coral"] if hot else p["mut"]}" stroke-width="2.2"/>'
+    s += txt(400, 20, "money-mule chain", 11, 600, p["coral"], "end")
+    return s
+
+
+def vis_sales(p):
+    w, h = 412, 176
+    act = series(40, 22, w - 22, 36, h - 32, 0, 27)
+    fc = series(40, 22, w - 22, 36, h - 32, 26, 40)
+    band = "".join(f"{x:.1f},{y-6-(i*1.5):.1f} " for i, (x, y) in enumerate(fc)) + "".join(f"{x:.1f},{y+6+(i*1.5):.1f} " for i, (x, y) in reversed(list(enumerate(fc))))
+    s = "".join(f'<line x1="22" y1="{34+i*35}" x2="{w-22}" y2="{34+i*35}" stroke="{p["line"]}" stroke-opacity=".09"/>' for i in range(4))
+    s += f'<line x1="{fc[0][0]:.1f}" y1="22" x2="{fc[0][0]:.1f}" y2="{h-18}" stroke="{p["line"]}" stroke-opacity=".22" stroke-dasharray="3 4"/>'
+    s += f'<polygon points="{band}" fill="{p["apricot"]}" fill-opacity=".22"/>'
+    s += f'<path d="{smooth(act)}" fill="none" stroke="{p["mint"]}" stroke-width="3.2" stroke-linecap="round"/>'
+    s += f'<path d="{smooth(fc)}" fill="none" stroke="{p["apricot"]}" stroke-width="3.2" stroke-dasharray="1 7" stroke-linecap="round"/>'
+    s += f'<circle cx="{fc[0][0]:.1f}" cy="{fc[0][1]:.1f}" r="5" fill="{p["win"]}" stroke="{p["mint"]}" stroke-width="3"/>'
+    s += txt(22, 18, "Actual", 11, 600, p["mint"]) + txt(70, 18, "Forecast", 11, 600, p["apricot"]) + txt(w - 22, h - 6, "Holt-Winters vs seasonal-naive baseline", 11, 400, p["mut"], "end")
+    return s
+
+
+def vis_phishing(p):
+    s = f'<g transform="rotate(-5 90 90)"><rect x="26" y="34" width="150" height="104" rx="10" fill="{p["win"]}" stroke="{p["line"]}" stroke-opacity=".25" filter="url(#ss)"/>'
+    s += f'<rect x="40" y="48" width="64" height="8" rx="4" fill="{p["peri"]}" fill-opacity=".6"/>'
+    s += "".join(f'<rect x="40" y="{66+i*14}" width="{[118,100,108][i]}" height="6" rx="3" fill="{p["line"]}" fill-opacity=".16"/>' for i in range(3))
+    s += f'<rect x="40" y="108" width="86" height="9" rx="4.5" fill="{p["coral"]}" fill-opacity=".85"/>'
+    s += f'<circle cx="160" cy="46" r="15" fill="{p["coral"]}"/><path d="M160 38v9" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="53" r="1.8" fill="#FFF"/></g>'
+    names, hs = ["LogReg", "Forest", "Bayes", "Neural"], [82, 118, 74, 90]
+    for i, (n, hh) in enumerate(zip(names, hs)):
+        x = 232 + i * 44
+        on = n == "Forest"
+        s += f'<rect x="{x}" y="{152-hh}" width="30" height="{hh}" rx="7" fill="{p["peri"] if on else p["line"]}" fill-opacity="{1 if on else .2}"/>'
+        s += txt(x + 15, 168, n, 10, 600, p["ink"] if on else p["mut"], "middle")
+    s += txt(262 + 0, 152 - 118 - 8, "98.41%", 12.5, 800, p["peri"], "middle")
+    return s
+
+
+def vis_reviewer(p):
+    s = f'<rect x="30" y="22" width="128" height="140" rx="10" fill="{p["win"]}" stroke="{p["line"]}" stroke-opacity=".25" filter="url(#ss)"/>'
+    s += f'<rect x="44" y="38" width="70" height="11" rx="5" fill="{p["apricot"]}"/>'
+    s += "".join(f'<rect x="44" y="{62+i*13}" width="{[96,82,90,70,88,60][i]}" height="5.5" rx="2.7" fill="{p["line"]}" fill-opacity=".16"/>' for i in range(6))
+    s += f'<rect x="44" y="144" width="40" height="10" rx="5" fill="{p["mint"]}" fill-opacity=".8"/>'
+    cx, cy, R = 300, 92, 58
+    ang = [-90, 30, 150]
+    pt = lambda a, r_: (cx + r_ * math.cos(math.radians(a)), cy + r_ * math.sin(math.radians(a)))
+    for k in (1, .66, .33):
+        s += f'<polygon points="{" ".join("%.1f,%.1f" % pt(a, R*k) for a in ang)}" fill="none" stroke="{p["line"]}" stroke-opacity=".16"/>'
+    for a in ang:
+        x, y = pt(a, R); s += f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="{p["line"]}" stroke-opacity=".16"/>'
+    vals = [.86, .7, .8]
+    s += f'<polygon points="{" ".join("%.1f,%.1f" % pt(a, R*v) for a, v in zip(ang, vals))}" fill="{p["apricot"]}" fill-opacity=".3" stroke="{p["apricot"]}" stroke-width="2.6" stroke-linejoin="round"/>'
+    for a, v in zip(ang, vals):
+        x, y = pt(a, R * v); s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{p["win"]}" stroke="{p["apricot"]}" stroke-width="2.6"/>'
+    s += txt(cx, 22, "Professionalism", 11, 600, p["ink"], "middle") + txt(cx + 62, 170, "Hiring appeal", 11, 600, p["ink"], "middle") + txt(cx - 66, 170, "ATS keywords", 11, 600, p["ink"], "middle")
+    return s
+
+
+VIS = {"redflag": vis_redflag, "sales": vis_sales, "phishing": vis_phishing, "reviewer": vis_reviewer}
+
+
+def card(theme, slug, title, sub, big, cap, tags, accent):
+    p = PALETTE[theme]
+    b = defs(p, "c") + backdrop(p, CW, CH, 26, True, "c")
+    b = b.replace('cx="90" cy="40" r="300"', 'cx="60" cy="40" r="220"').replace(f'cx="{CW-60}" cy="{CH+30}" r="330"', f'cx="{CW-40}" cy="{CH}" r="240"')
+    b += f'<rect x="12" y="12" width="{CW-24}" height="188" rx="16" fill="{p["bar"]}" fill-opacity="{float(p["barop"])*1.6:.2f}"/>'
+    b += f'<g transform="translate(12 12)">{VIS[slug](p)}</g>'
+    b += txt(24, 236, title, 24, 700, p["ink"], fam=SERIF) + txt(24, 258, sub, 13.5, 400, p["mut"])
+    wbig = len(big) * 10 + len(cap) * 7.3 + 42
+    b += f'<rect x="24" y="274" width="{wbig:.0f}" height="30" rx="15" fill="{p[accent]}"/>'
+    b += txt(38, 294, big, 15, 800, "#14102A", fam=SERIF) + txt(38 + len(big) * 10 + 10, 294, cap, 12.5, 700, "#14102A")
+    b += txt(CW - 24, 294, tags, 12, 400, p["mut"], "end")
+    return wrap(CW, CH, f"{title}: {sub}", f"Project card for {title}, {sub}. Headline result: {big} {cap}. Built with {tags}.", b)
+
+
+# ------------------------------------------------------------------ HOW I WORK rows
+HOW = [
+    ("fork", "coral", "apricot", "The question picks the route",
+     "Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. I reach for the simplest tool that answers the question."),
+    ("check", "mint", "peri", "Check the data before trusting it",
+     "Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and verified first, so the analysis rests on data I trust."),
+    ("compare", "peri", "rose", "Compare before I conclude",
+     "I test alternatives side by side, such as several classifiers on the same metrics, or from-scratch models against scikit-learn, instead of trusting a single result."),
+    ("chart", "apricot", "coral", "Finish with something usable",
+     "Most projects end as a dashboard, an app, a report or a website, not just a notebook."),
 ]
 
 
-def board_row(letter, col, title, sub, route, big, cap):
-    B = BOARD
-    c = B[col]
-    h = 104
-    b = f'<rect x="2" y="6" width="{W-4}" height="92" rx="18" fill="{B["bg"]}" stroke="{B["edge"]}" stroke-width="1.5"/>'
-    b += f'<circle cx="56" cy="52" r="25" fill="{c}"/>' + txt(56, 62, letter, 27, 800, B["bg"], "middle")
-    b += txt(100, 48, title, 24, 800, B["ink"]) + txt(100, 72, sub, 14, 400, B["mut"])
-    xs = (384, 502, 620)
-    b += f'<line x1="{xs[0]}" y1="46" x2="{xs[2]}" y2="46" stroke="{c}" stroke-width="5"/>'
-    for k, (x, lab) in enumerate(zip(xs, route)):
-        fill = c if k == 2 else B["bg"]
-        b += f'<circle cx="{x}" cy="46" r="8" fill="{fill}" stroke="{c}" stroke-width="3.5"/>'
-        b += txt(x, 74, lab, 12.5, 400, B["mut"], "middle")
-    # split-flap tiles, right aligned
-    widths = [19 if ch == "." else 32 for ch in big]
-    total = sum(widths) + 4 * (len(big) - 1)
-    x = 862 - total
-    for ch, wd in zip(big, widths):
-        b += f'<rect x="{x}" y="20" width="{wd}" height="46" rx="6" fill="{B["tile"]}"/>'
-        b += f'<line x1="{x}" y1="43" x2="{x+wd}" y2="43" stroke="{B["bg"]}" stroke-width="1.6"/>'
-        b += txt(x + wd / 2, 53, ch, 32, 800, B["amber"], "middle")
-        x += wd + 4
-    b += txt(862, 85, cap, 12.5, 400, B["mut"], "end")
-    return wrap(W, h, f"{title}: {sub}. {big} {cap}.", f"Departures-board row for the project {title}, showing its route {' to '.join(route)} and the headline result {big} {cap}.", b, "")
+def wrap_text(s, n):
+    out, line = [], ""
+    for wd in s.split():
+        if len(line) + len(wd) + 1 > n and line:
+            out.append(line); line = wd
+        else:
+            line = (line + " " + wd).strip()
+    return out + [line]
 
 
-# ---------------------------------------------------------------- SKILLS MAP
+def how(theme, i):
+    p = PALETTE[theme]
+    g, a, b_, title, body = HOW[i]
+    H = 132
+    s = defs(p, "h") + glass(p, 14, 12, W - 28, 106, 26, "ss", "h")
+    s += icon_tile(p, 38, 31, 68, p[a], p[b_], g, "h", "ssh")
+    s += txt(W - 44, 104, str(i + 1), 84, 700, p["ink"], "end", SERIF, 'fill-opacity=".07"')
+    s += txt(134, 54, title, 22, 700, p["ink"], fam=SERIF)
+    for k, ln in enumerate(wrap_text(body, 92)):
+        s += txt(134, 79 + k * 20, ln, 14, 400, p["mut"])
+    return wrap(W, H, title, body, s, "")
+
+
+# ------------------------------------------------------------------ SKILLS bento
 SKILLS = [
-    ("Languages", "L", "blue", ["Python", "SQL", "R", "Java", "C", "Kotlin"]),
-    ("Analysis", "A", "red", ["Cleaning", "SQL", "EDA", "Statistics", "Joins", "Excel", "Window fns", "Pivots"]),
-    ("Visualisation", "V", "amber", ["Power BI", "Streamlit", "Plotly", "Matplotlib", "Seaborn", "Excel"]),
-    ("ML and NLP", "M", "violet", ["scikit-learn", "Statsmodels", "KMeans", "PCA", "Holt-Winters", "SHAP", "TF-IDF", "spaCy"]),
-    ("Tools", "T", "teal", ["Pandas", "NumPy", "MySQL", "BigQuery", "GCP", "Git", "GitHub", "Jupyter"]),
-    ("Development", "D", "pink", ["Flask", "HTML", "CSS", "JavaScript", "APIs", "Android"]),
+    ("Languages", "peri", "chart", ["Python", "SQL", "R", "Java", "C", "Kotlin"]),
+    ("Analysis", "coral", "check", ["Data cleaning", "SQL", "EDA", "Statistics", "Joins", "Window functions", "Excel", "Pivot tables"]),
+    ("Visualisation", "apricot", "chart", ["Power BI", "Streamlit", "Plotly", "Matplotlib", "Seaborn", "Excel"]),
+    ("ML and NLP", "rose", "sparkle", ["scikit-learn", "Statsmodels", "KMeans", "PCA", "Holt-Winters", "SHAP", "TF-IDF", "spaCy"]),
+    ("Tools", "mint", "compare", ["Pandas", "NumPy", "MySQL", "BigQuery", "GCP", "Git", "GitHub", "Jupyter"]),
+    ("Development", "peri", "globe", ["Flask", "HTML", "CSS", "JavaScript", "APIs", "Android"]),
 ]
-INTERCHANGE = [(0, 1, 1), (1, 2, 5)]  # (upper row, lower row, column)
 
 
 def skills(theme):
-    t = T[theme]
-    X0, DX, Y0, DY = 238, 88, 64, 66
-    H = Y0 + DY * 5 + 66
-    b = ""
-    ys = [Y0 + DY * r for r in range(len(SKILLS))]
-    skip = {(lo, col) for _, lo, col in INTERCHANGE}
-    for r, (name, letter, col, items) in enumerate(SKILLS):
-        y = ys[r]
-        x_end = X0 + DX * (len(items) - 1)
-        b += (f'<path class="ln" pathLength="1" style="animation-delay:{r*.12:.2f}s" d="M206 {y}H{x_end}" stroke="{t[col]}" '
-              f'stroke-width="8" stroke-linecap="butt" fill="none"/>')
-        b += f'<circle cx="34" cy="{y}" r="17" fill="{t[col]}"/>' + txt(34, y + 6, letter, 17, 800, t["panel"] if theme == "dark" else "#FFFFFF", "middle")
-        b += txt(62, y + 5.5, name, 15.5, 700, t["ink"])
-        for c_i, item in enumerate(items):
-            x = X0 + DX * c_i
-            if (r, c_i) not in skip:
-                b += f'<circle cx="{x}" cy="{y}" r="8.5" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.2"/>'
-            if (r, c_i) not in skip:
-                b += txt(x, y - 18, item, 13, 500, t["ink"], "middle")
-    for up, lo, c_i in INTERCHANGE:
-        x = X0 + DX * c_i
-        b += (f'<rect x="{x-10}" y="{ys[up]-10}" width="20" height="{ys[lo]-ys[up]+20}" rx="10" fill="{t["sf"]}" '
-              f'stroke="{t["ss"]}" stroke-width="3.2"/>')
-    b += txt(34, H - 16, "Where two lines meet, one skill serves both.", 13, 400, t["mut"])
-    return wrap(W, H, "Skills as a metro map",
-                "Six coloured lines for Languages, Analysis, Visualisation, ML and NLP, Tools and Development. SQL joins Languages and Analysis, and Excel joins Analysis and Visualisation.", b)
+    p = PALETTE[theme]
+    TW, G = 276, 14
+    layout = []
+    for name, acc, gl, items in SKILLS:
+        x, y, rows = 0, 0, 1
+        pos = []
+        for it in items:
+            w = len(it) * 7.0 + 24
+            if x + w > TW - 36:
+                x, y = 0, y + 36; rows += 1
+            pos.append((x, y, w, it)); x += w + 8
+        layout.append((name, acc, gl, pos, 66 + rows * 36 + 6))
+    h1, h2 = max(l[4] for l in layout[:3]), max(l[4] for l in layout[3:])
+    H = h1 + h2 + G + 24
+    b = defs(p, "s")
+    for i, (name, acc, gl, pos, _h) in enumerate(layout):
+        col, row = i % 3, i // 3
+        x0, y0 = col * (TW + G) + 12, 10 + (0 if row == 0 else h1 + G)
+        th = h1 if row == 0 else h2
+        b += glass(p, x0, y0, TW, th, 24, "ss", "s")
+        b += f'<g transform="translate({x0+TW-46} {y0+38}) scale(2.3)" opacity=".09">{glyph(gl, p["ink"])}</g>'
+        b += f'<circle cx="{x0+30}" cy="{y0+34}" r="6" fill="{p[acc]}"/>' + txt(x0 + 46, y0 + 41, name, 19, 700, p["ink"], fam=SERIF)
+        for (cx_, cy_, w, it) in pos:
+            X, Y = x0 + 18 + cx_, y0 + 62 + cy_
+            b += f'<rect x="{X:.0f}" y="{Y}" width="{w:.0f}" height="28" rx="14" fill="{p[acc]}" fill-opacity=".15"/><rect x="{X+.5:.1f}" y="{Y+.5}" width="{w-1:.0f}" height="27" rx="13.5" fill="none" stroke="{p[acc]}" stroke-opacity=".45"/>'
+            b += txt(X + w / 2, Y + 18.5, it, 12.5, 600, p["ink"], "middle")
+    desc = "; ".join(f"{n}: {', '.join(i)}" for n, _a, _g, i in SKILLS)
+    return wrap(W, H, "Skills", "Six skill groups. " + desc + ".", b, "")
 
 
-# ---------------------------------------------------------------- HOW I WORK (several routes, shared checkpoints)
-ROUTES = [  # colour, tool, method
-    ("red", "SQL", "Window functions"),
-    ("teal", "pandas", "Holt-Winters"),
-    ("violet", "TF-IDF", "Random Forest"),
-    ("blue", "Excel", "Pivot tables"),
-]
-CHECKS = [  # x, title, subtitle
-    (70, "The question", "picks the route"),
-    (330, "Check the data", "before trusting it"),
-    (590, "Compare options", "before concluding"),
-]
+# ------------------------------------------------------------------ TRAINING strip
+def training(theme):
+    p = PALETTE[theme]
+    items = [("4", "internships", "coral"), ("3", "certifications", "apricot"), ("2028", "degree completion", "peri")]
+    tw, g = 276, 14
+    b = defs(p, "t")
+    for i, (n, lab, c) in enumerate(items):
+        x = 12 + i * (tw + g)
+        b += glass(p, x, 10, tw, 96, 24, "ss", "t")
+        b += f'<circle cx="{x+30}" cy="46" r="6" fill="{p[c]}"/>' + txt(x + 46, 62, n, 44, 700, p["ink"], fam=SERIF)
+        b += txt(x + 46, 88, lab, 14.5, 600, p["mut"])
+    return wrap(W, 118, "Training at a glance", "4 internships, 3 certifications, degree completion expected in 2028.", b, "")
 
 
-def routes(theme):
-    t = T[theme]
-    H = 362
-    ys = [120 + 58 * i for i in range(4)]
-    b = ""
-    for i, (c, tool, method) in enumerate(ROUTES):
-        y = ys[i]
-        b += (f'<path class="ln" pathLength="1" style="animation-delay:{i*.15:.2f}s" d="M70 {y}H800" stroke="{t[c]}" '
-              f'stroke-width="9" fill="none"/>')
-        for x, lab in ((200, tool), (460, method)):
-            b += f'<circle class="pop" style="animation-delay:{1+i*.1:.2f}s" cx="{x}" cy="{y}" r="9" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>'
-            b += txt(x, y - 19, lab, 13, 500, t["ink"], "middle")
-    top, bot = ys[0] - 22, ys[-1] + 22
-    for x, title, sub in CHECKS:
-        b += f'<rect class="pop" style="animation-delay:1.3s" x="{x-11}" y="{top}" width="22" height="{bot-top}" rx="11" fill="{t["sf"]}" stroke="{t["ss"]}" stroke-width="3.5"/>'
-        b += txt(x, 44, title, 16, 800, t["ink"], "middle") + txt(x, 63, sub, 13, 400, t["mut"], "middle")
-    b += f'<rect class="pop" style="animation-delay:1.5s" x="793" y="{top}" width="14" height="{bot-top}" rx="7" fill="{t["ink"]}"/>'
-    b += txt(800, 44, "Something usable", 16, 800, t["ink"], "middle") + txt(800, 63, "not just a notebook", 13, 400, t["mut"], "middle")
-    b += txt(24, H - 14, "Different questions, different routes. The checkpoints stay.", 13, 400, t["mut"])
-    return wrap(W, H, "Several routes, shared checkpoints",
-                "Four coloured routes, SQL, pandas, TF-IDF and Excel, each with its own methods. All of them pass through the same checkpoints: the question, checking the data, comparing options, and ending with something usable.", b)
+# ------------------------------------------------------------------ CONTACT buttons, repos button, banner
+BTNS = [("email", "Email me", "Say hello", "rose", "coral", "mail"), ("linkedin", "LinkedIn", "in/parvathym155", "peri", "rose", "in"),
+        ("portfolio", "Portfolio", "See all my projects", "mint", "peri", "globe")]
 
 
-# ---------------------------------------------------------------- JOURNEY
-STOPS = [  # title, org, date, kind
-    ("BCA (Hons.) begins", "Chinmaya Vishwa Vidyapeeth", "2024", "edu"),
-    ("Introduction to Python", "IBM Career Education", "Jan 2025", "cert"),
-    ("Remote Sensing Analytics", "ISRO, IIRS Dehradun", "Jun 2025", "cert"),
-    ("AI Intern", "AICTE, Edunet, IBM", "Jun to Jul 2025", "job"),
-    ("Data Analysis with LLMs", "VOIS virtual intern", "Sep to Oct 2025", "job"),
-    ("AI and ML Intern", "IICT", "Jun to Jul 2026", "job"),
-    ("BCA (Hons.) complete", "Chinmaya Vishwa Vidyapeeth", "Expected 2028", "edu"),
-]
-KIND = {"edu": ("blue", "Education"), "cert": ("amber", "Certification"), "job": ("teal", "Internship")}
+def contact_btn(theme, i):
+    p = PALETTE[theme]
+    slug, label, sub, a, b_, g = BTNS[i]
+    s = defs(p, "b") + glass(p, 14, 14, 272, 82, 30, "ss", "b") + icon_tile(p, 30, 25, 60, p[a], p[b_], g, "b", "ssb")
+    s += txt(106, 55, label, 21, 700, p["ink"], fam=SERIF) + txt(106, 77, sub, 13.5, 400, p["mut"])
+    return wrap(300, 112, label, f"Button: {label}, {sub}.", s, "")
 
 
-def journey(theme):
-    t = T[theme]
-    H, Y = 296, 142
-    xs = [90 + i * (700 / 6) for i in range(7)]
-    b = (f'<path class="ln" pathLength="1" d="M{xs[0]:.1f} {Y}H{xs[5]:.1f}" stroke="{t["blue"]}" stroke-width="8" fill="none"/>'
-         f'<line x1="{xs[5]:.1f}" y1="{Y}" x2="{xs[6]:.1f}" y2="{Y}" stroke="{t["blue"]}" stroke-width="8" stroke-dasharray="3 11" stroke-linecap="round"/>')
-    for i, ((title, org, date, kind), x) in enumerate(zip(STOPS, xs)):
-        col = t[KIND[kind][0]]
-        up = i % 2 == 0
-        wmax = max(len(title) * 8, len(org) * 6.8)
-        anchor = "middle"
-        tx = x
-        if x - wmax / 2 < 10:
-            anchor, tx = "start", 24
-        elif x + wmax / 2 > W - 10:
-            anchor, tx = "end", W - 24
-        if up:
-            b += f'<line x1="{x:.1f}" y1="{Y-14}" x2="{x:.1f}" y2="{Y-34}" stroke="{col}" stroke-width="2.5"/>'
-            ty = Y - 98
-        else:
-            b += f'<line x1="{x:.1f}" y1="{Y+14}" x2="{x:.1f}" y2="{Y+34}" stroke="{col}" stroke-width="2.5"/>'
-            ty = Y + 56
-        b += txt(tx, ty, title, 14.5, 700, t["ink"], anchor) + txt(tx, ty + 19, org, 12.5, 400, t["mut"], anchor) + txt(tx, ty + 37, date, 12.5, 600, col, anchor)
-        b += f'<circle class="pop" style="animation-delay:{.5+i*.18:.2f}s" cx="{x:.1f}" cy="{Y}" r="11" fill="{t["sf"]}" stroke="{col}" stroke-width="5"/>'
-    lx = 30
-    for k, (c, name) in KIND.items():
-        b += f'<circle cx="{lx}" cy="{H-22}" r="6" fill="{t[c]}"/>' + txt(lx + 14, H - 17.5, name, 12.5, 400, t["mut"])
-        lx += 32 + len(name) * 7
-    b += txt(lx + 10, H - 17.5, "Dotted line: expected", 12.5, 400, t["mut"])
-    return wrap(W, H, "Education, certifications and internships as a route",
-                "A route from starting the BCA in 2024 through certifications and three internships to the expected completion in 2028.", b)
+def repos_btn(theme):
+    p = PALETTE[theme]
+    s = (f'<defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="{p["coral"]}"/><stop offset="1" stop-color="{p["apricot"]}"/></linearGradient>'
+         f'<filter id="ss" x="-20%" y="-40%" width="140%" height="220%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="{p["coral"]}" flood-opacity=".35"/></filter></defs>'
+         f'<rect x="14" y="10" width="322" height="54" rx="27" fill="url(#rb)" filter="url(#ss)"/>'
+         + txt(42, 44, "View all repositories", 17, 700, "#1A1230") + '<path d="M298 37h16m-6-7l7 7-7 7" stroke="#1A1230" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    return wrap(350, 78, "View all repositories", "Button that opens the full list of repositories.", s, "")
 
 
-# ---------------------------------------------------------------- CONTACT BANNER + REPOS BUTTON
-def banner():
-    B = BOARD
-    H = 164
-    cols = [B["violet"], B["blue"], B["teal"], B["amber"], B["red"]]
-    b = f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs><rect width="{W}" height="{H}" rx="26" fill="{B["bg"]}"/>'
-    b += '<g clip-path="url(#c)">'
-    for i, c in enumerate(cols):
-        y = 62 + i * 10
-        b += f'<line x1="0" y1="{y}" x2="64" y2="{y}" stroke="{c}" stroke-width="7"/>'
-    b += '</g>'
-    b += f'<rect x="64" y="42" width="12" height="70" rx="6" fill="{B["ink"]}"/>'
-    b += txt(104, 82, "Let’s turn messy data into", 34, 800, B["ink"]) + txt(104, 122, "clear decisions.", 34, 800, B["amber"])
-    b += txt(104, 148, "Say hello, share a messy dataset, or ask about any project.", 15, 400, B["mut"])
-    return wrap(W, H, "Let’s turn messy data into clear decisions.", "Closing banner: five lines end at a terminus bar beside the sentence.", b, "")
+def banner(theme):
+    p = PALETTE[theme]
+    H = 200
+    b = defs(p, "z") + backdrop(p, W, H, 30, True, "z")
+    b += txt(52, 88, "Let’s turn messy data into", 36, 700, p["ink"], fam=SERIF)
+    b += txt(52, 134, "clear decisions.", 36, 400, p["apricot"], fam=SERIF, extra='font-style="italic"')
+    b += txt(54, 166, "Say hello, share a messy dataset, or ask about any project.", 14.5, 400, p["mut"])
+    bars = ""
+    for k, hh in enumerate([34, 52, 44, 70, 62, 88]):
+        bars += f'<rect x="{26+k*30}" y="{112-hh}" width="20" height="{hh}" rx="6" fill="{p["mint"] if k==5 else p["peri"]}" fill-opacity="{1 if k==5 else .55}"/>'
+    bars += f'<path d="M30 74C80 66 120 56 196 30" fill="none" stroke="{p["apricot"]}" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>'
+    b += window(p, 608, 34, 236, 132, "decision_dashboard", bars, 3, 6, 0, "z")
+    return wrap(W, H, "Let’s turn messy data into clear decisions.", "Closing banner with a small dashboard window showing rising bars.", b)
 
 
-def repos_button():
-    B = BOARD
-    cols = [B["violet"], B["blue"], B["teal"], B["amber"], B["red"]]
-    b = f'<rect x="1.5" y="1.5" width="327" height="57" rx="28.5" fill="{B["bg"]}" stroke="{B["edge"]}" stroke-width="1.5"/>'
-    for i, c in enumerate(cols):
-        b += f'<line x1="26" y1="{19+i*5.5:.1f}" x2="66" y2="{19+i*5.5:.1f}" stroke="{c}" stroke-width="3.2" stroke-linecap="round"/>'
-    b += f'<rect x="66" y="14" width="9" height="32" rx="4.5" fill="{B["ink"]}"/>'
-    b += txt(90, 36.5, "View all repositories", 17, 800, B["ink"])
-    b += f'<path d="M290 30h16m-6-7l7 7-7 7" stroke="{B["amber"]}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    return wrap(330, 60, "View all repositories", "Button that opens the full list of repositories.", b, "")
-
-
-# ---------------------------------------------------------------- TICKETS (single theme, light paper)
-PAPER, INK, MUT, EDGE = "#F4F8FF", "#10244A", "#53648A", "#C3D1EA"
-RED, BLUE, AMB, TEAL, VIO = "#E0393E", "#2D6BEA", "#F0A100", "#0E9F88", "#7C4DD6"
-
-
-def shadow(path_d):
-    return f'<path d="{path_d}" transform="translate(2 4)" fill="#0B1630" opacity=".16"/>'
-
-
-def ticket_email():
-    b = ('<defs><pattern id="air" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-         f'<rect width="8" height="16" fill="{RED}"/><rect x="8" width="8" height="16" fill="{BLUE}"/></pattern>'
-         '<path id="arc" d="M182 60A18 18 0 0 1 218 60"/></defs>')
-    b += '<g transform="rotate(-1.6 150 70)">'
-    b += '<rect x="10" y="14" width="284" height="120" rx="8" fill="#0B1630" opacity=".16"/>'
-    b += f'<rect x="8" y="10" width="284" height="120" rx="8" fill="url(#air)"/>'
-    b += f'<rect x="15" y="17" width="270" height="106" rx="3" fill="{PAPER}"/>'
-    b += txt(30, 46, "Write to me", 21, 800, INK) + txt(30, 63, "by air mail", 11.5, 400, RED, extra='font-style="italic"')
-    for k in range(4):
-        y = 40 + k * 9
-        b += f'<path d="M132 {y}q8 -5 16 0t16 0t16 0t16 0t16 0t16 0t16 0" stroke="{INK}" stroke-opacity=".32" stroke-width="1.6" fill="none"/>'
-    b += f'<circle cx="200" cy="60" r="25" fill="{PAPER}" fill-opacity=".85" stroke="{INK}" stroke-opacity=".55" stroke-width="2"/>'
-    b += (f'<text font-family="{FONT}" font-size="7.6" font-weight="700" fill="{INK}" fill-opacity=".7" letter-spacing=".9">'
-          '<textPath href="#arc" startOffset="50%" text-anchor="middle">THRISSUR</textPath></text>')
-    b += txt(200, 66, "KL", 13, 800, INK, "middle", 'fill-opacity=".7"')
-    b += f'<rect x="238" y="24" width="38" height="46" fill="{VIO}"/><rect x="238" y="24" width="38" height="46" fill="none" stroke="{PAPER}" stroke-width="3.5" stroke-dasharray="3 3"/>'
-    b += f'<path d="M244 58l8-10 7 5 11-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    b += txt(257, 66, "DATA", 7.5, 800, "#fff", "middle", 'letter-spacing=".8"')
-    b += txt(30, 89, "Parvathy M", 17, 800, INK) + txt(30, 105, "parvathym155@gmail.com", 13.5, 600, BLUE) + txt(30, 118, "Thrissur, Kerala, India", 11.5, 400, MUT)
-    b += '</g>'
-    return wrap(300, 140, "Email Parvathy", "An addressed airmail envelope with a stamp and a Thrissur postmark. Opens an email to parvathym155@gmail.com.", b, "")
-
-
-def ticket_pass():
-    b = '<g transform="rotate(1.4 150 70)">'
-    card = "M8 22Q8 10 20 10H280Q292 10 292 22V118Q292 130 280 130H20Q8 130 8 118Z"
-    b += shadow(card)
-    b += f'<rect x="136" y="-6" width="28" height="30" fill="#1D4FB8"/>'
-    b += f'<path d="{card}" fill="{PAPER}"/><path d="M8 22Q8 10 20 10H280Q292 10 292 22V44H8Z" fill="{BLUE}"/>'
-    b += f'<rect x="128" y="16" width="44" height="9" rx="4.5" fill="{PAPER}" stroke="#1D4FB8" stroke-width="1.5"/>'
-    b += txt(24, 37, "Let’s connect", 13, 800, "#fff") + txt(276, 37, "LinkedIn", 13, 600, "#fff", "end", 'fill-opacity=".9"')
-    b += f'<circle cx="62" cy="87" r="30" fill="{INK}"/><circle cx="62" cy="87" r="30" fill="none" stroke="{AMB}" stroke-width="3" stroke-dasharray="2 5"/>'
-    b += txt(62, 96, "PM", 25, 800, "#fff", "middle", 'letter-spacing="-.5"')
-    b += txt(108, 78, "Parvathy M", 21, 800, INK) + txt(108, 97, "Aspiring Data Analyst", 13, 400, MUT)
-    b += f'<rect x="108" y="105" width="150" height="19" rx="9.5" fill="{BLUE}" fill-opacity=".12"/>' + txt(118, 118.5, "in/parvathym155", 13, 800, BLUE)
-    b += '</g>'
-    return wrap(300, 140, "Connect on LinkedIn", "A lanyard visitor pass for Parvathy M that opens the LinkedIn profile in/parvathym155.", b, "")
-
-
-def ticket_portfolio():
-    rnd = random.Random(7)
-    d = ("M8 18Q8 10 16 10H205a9 9 0 0 0 18 0H284Q292 10 292 18V122Q292 130 284 130H223a9 9 0 0 0 -18 0H16Q8 130 8 122Z")
-    b = f'<defs><clipPath id="tk"><path d="{d}"/></clipPath></defs><g transform="rotate(-1 150 70)">' + shadow(d)
-    b += f'<path d="{d}" fill="{PAPER}"/><rect x="8" y="10" width="14" height="120" fill="{AMB}" clip-path="url(#tk)"/>'
-    b += f'<line x1="214" y1="24" x2="214" y2="116" stroke="{INK}" stroke-opacity=".4" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>'
-    b += txt(38, 52, "Portfolio", 28, 800, INK) + txt(38, 73, "Browse every project", 13.5, 400, MUT)
-    b += txt(38, 100, "FROM", 9, 700, MUT, extra='letter-spacing="1.2"') + txt(38, 116, "Raw data", 14, 800, INK)
-    b += f'<path d="M104 111h26m-5 -5l5 5l-5 5" stroke="{TEAL}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    b += txt(142, 100, "TO", 9, 700, MUT, extra='letter-spacing="1.2"') + txt(142, 116, "Insight", 14, 800, INK)
-    b += txt(253, 30, "ADMIT ONE", 8.5, 800, MUT, "middle", 'letter-spacing="1.4"')
-    x = 229
-    for i in range(14):
-        wd = rnd.choice([2, 2, 3, 4]); h = 16 + i * 2.2 + rnd.randint(0, 9)
-        b += f'<rect x="{x}" y="{112-h:.1f}" width="{wd}" height="{h:.1f}" fill="{INK}"/>'
-        x += wd + 2
-    b += '</g>'
-    return wrap(300, 140, "Open the portfolio", "A perforated admit-one ticket from Raw data to Insight with a barcode drawn as a rising bar chart.", b, "")
-
-
-# ---------------------------------------------------------------- build
 if __name__ == "__main__":
-    for th in T:
+    for th in PALETTE:
         write(f"hero-{th}", hero(th))
         write(f"divider-{th}", divider(th))
         write(f"skills-{th}", skills(th))
-        write(f"routes-{th}", routes(th))
-        for i, (slug, *_r) in enumerate(NAV):
-            write(f"nav-{slug}-{th}", nav(th, i))
-    for slug, letter, col, title, sub, route, big, cap, _url in PROJECTS:
-        write(slug, board_row(letter, col, title, sub, route, big, cap))
-    write("banner", banner())
-    write("btn-repos", repos_button())
-    write("ticket-email", ticket_email())
-    write("ticket-linkedin", ticket_pass())
-    write("ticket-portfolio", ticket_portfolio())
-    print("wrote", len(os.listdir("assets")), "files to assets/")
+        write(f"training-{th}", training(th))
+        write(f"banner-{th}", banner(th))
+        write(f"btn-repos-{th}", repos_btn(th))
+        for i, n in enumerate(NAV):
+            write(f"nav-{n[0]}-{th}", nav(th, i))
+        for i, bt in enumerate(BTNS):
+            write(f"btn-{bt[0]}-{th}", contact_btn(th, i))
+        for i in range(len(HOW)):
+            write(f"how-{i+1}-{th}", how(th, i))
+        for slug, title, sub, big, cap, tags, accent, _u in CARDS:
+            write(f"card-{slug}-{th}", card(th, slug, title, sub, big, cap, tags, accent))
+    print("wrote", len(os.listdir("assets")), "files")

@@ -1,15 +1,15 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M, Aspiring Data Analyst. A metro map where five coloured lines run together through the stations Raw data, Clean, Explore and Model to the terminus Decision." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M. I turn messy data into clear, useful answers. Data analytics, machine learning, NLP, SQL, forecasting and dashboards, shown as floating windows with a sales forecast chart, a SQL fraud rule, a neural-network classifier and a phishing-email scan." width="100%"></picture>
 
-<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="24%"></picture></a><a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="24%"></picture></a><a href="#education-and-training"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-education-and-training-dark.svg"><img src="assets/nav-education-and-training-light.svg" alt="Education and Training" width="24%"></picture></a><a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="24%"></picture></a>
+<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="23%"></picture></a> <a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="23%"></picture></a> <a href="#education-and-training"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-training-dark.svg"><img src="assets/nav-training-light.svg" alt="Education" width="23%"></picture></a> <a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="23%"></picture></a>
 
-<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
-<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
+<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me" width="32%"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" width="32%"></picture></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
+<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" width="32%"></picture></a>
 
 </div>
 
-**Aspiring data analyst and BCA (Hons.) student in Artificial Intelligence and Data Science.** I enjoy the unglamorous half of analytics: cleaning messy data, finding the question worth asking, and explaining the answer so someone can act on it. I build end-to-end projects, from raw data through SQL and Python analysis to models and dashboards, and I check every result against a baseline before I trust it.
+**I work across data analytics, machine learning and NLP.** I enjoy the unglamorous half of analytics: cleaning messy data, finding the question worth asking, and explaining the answer so someone can act on it. I build end-to-end projects, from raw data through SQL and Python analysis to models and dashboards, and I check every result against a baseline before I trust it.
 
 | | |
 |---|---|
@@ -27,14 +27,13 @@
 
 ## Featured Projects
 
-Every project is a route: where the data starts, the method in the middle, and what came out at the end. Tap a row to open the repository.
+Tap a card to open the repository.
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155/redflag-sql"><img src="assets/row-redflag.svg" alt="RedFlag, fraud detection in pure SQL. Route: transactions, window functions, fraud flags. Result: 12 fraud patterns found." width="100%"></a>
-<a href="https://github.com/ParvathyM155/retail-sales-forecasting"><img src="assets/row-sales.svg" alt="Sales forecasting, retail analytics for 8 stores. Route: sales data, Holt-Winters, forecast. Result: 73K transactions cleaned." width="100%"></a>
-<a href="https://github.com/ParvathyM155/phishing-email-detection"><img src="assets/row-phishing.svg" alt="Phishing detection, NLP classification of emails. Route: emails, Random Forest, verdict. Result: 98.41 percent accuracy on 82,486 emails." width="100%"></a>
-<a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><img src="assets/row-reviewer.svg" alt="Project Reviewer, recruiter-style README scoring. Route: README, NLP scoring, score. Result: 3 scores per README." width="100%"></a>
+<a href="https://github.com/ParvathyM155/redflag-sql"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-redflag-dark.svg"><img src="assets/card-redflag-light.svg" alt="RedFlag, fraud detection in pure SQL. A graph of accounts with a flagged money-mule chain. Result: 12 fraud patterns. MySQL and window functions." width="49%"></picture></a> <a href="https://github.com/ParvathyM155/retail-sales-forecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sales-dark.svg"><img src="assets/card-sales-light.svg" alt="Sales forecasting, retail analytics across 8 stores. A line chart with a six-month Holt-Winters forecast. Result: 73K transactions cleaned. Pandas, Holt-Winters, Streamlit." width="49%"></picture></a>
+
+<a href="https://github.com/ParvathyM155/phishing-email-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-phishing-dark.svg"><img src="assets/card-phishing-light.svg" alt="Phishing detection, NLP classification of emails. A flagged email next to a bar chart comparing four classifiers, with the Random Forest highest. Result: 98.41 percent accuracy. TF-IDF and Random Forest." width="49%"></picture></a> <a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-reviewer-dark.svg"><img src="assets/card-reviewer-light.svg" alt="Project Reviewer, recruiter-style README scoring. A README beside a radar chart of professionalism, hiring appeal and ATS keywords. Result: 3 scores per README. NLP, GitHub API, Streamlit." width="49%"></picture></a>
 
 </div>
 
@@ -96,7 +95,7 @@ There is more where these came from, including EDA write-ups, dashboards and sma
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/btn-repos.svg" alt="View all repositories" width="330"></a>
+<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg"><img src="assets/btn-repos-light.svg" alt="View all repositories" width="350"></picture></a>
 
 </div>
 
@@ -106,24 +105,28 @@ I don't follow one fixed path. Each question gets its own route, and a few habit
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/routes-dark.svg"><img src="assets/routes-light.svg" alt="Four different routes, SQL, pandas, TF-IDF and Excel, each with its own methods, all passing through the same checkpoints: the question, checking the data, comparing options, and ending with something usable." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-1-dark.svg"><img src="assets/how-1-light.svg" alt="1. The question picks the route. Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. I reach for the simplest tool that answers the question." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-2-dark.svg"><img src="assets/how-2-light.svg" alt="2. Check the data before trusting it. Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and verified first, so the analysis rests on data I trust." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-3-dark.svg"><img src="assets/how-3-light.svg" alt="3. Compare before I conclude. I test alternatives side by side, such as several classifiers on the same metrics, or from-scratch models against scikit-learn, instead of trusting a single result." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-4-dark.svg"><img src="assets/how-4-light.svg" alt="4. Finish with something usable. Most projects end as a dashboard, an app, a report or a website, not just a notebook." width="100%"></picture>
 
 </div>
-
-- **The question picks the route.** Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. I reach for the simplest tool that answers the question.
-- **Check the data before trusting it.** Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and verified first, so the analysis rests on data I trust.
-- **Compare before I conclude.** I test alternatives side by side, such as several classifiers on the same metrics, or from-scratch models against scikit-learn, instead of trusting a single result.
-- **Finish with something usable.** Most projects end as a dashboard, an app, a report or a website, not just a notebook.
 
 ## Skills
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" alt="Skills drawn as a metro map with six lines. Languages: Python, SQL, R, Java, C, Kotlin. Analysis: data cleaning, SQL, EDA, statistics, joins, Excel, window functions, pivot tables. Visualisation: Power BI, Streamlit, Plotly, Matplotlib, Seaborn, Excel. ML and NLP: scikit-learn, Statsmodels, KMeans, PCA, Holt-Winters, SHAP, TF-IDF, spaCy. Tools: Pandas, NumPy, MySQL, BigQuery, GCP, Git, GitHub, Jupyter. Development: Flask, HTML, CSS, JavaScript, APIs, Android." width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" alt="Skills in six groups. Languages: Python, SQL, R, Java, C, Kotlin. Analysis: data cleaning, SQL, EDA, statistics, joins, window functions, Excel, pivot tables. Visualisation: Power BI, Streamlit, Plotly, Matplotlib, Seaborn, Excel. ML and NLP: scikit-learn, Statsmodels, KMeans, PCA, Holt-Winters, SHAP, TF-IDF, spaCy. Tools: Pandas, NumPy, MySQL, BigQuery, GCP, Git, GitHub, Jupyter. Development: Flask, HTML, CSS, JavaScript, APIs, Android." width="100%"></picture>
 
 </div>
 
 ## Education and Training
+
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/training-dark.svg"><img src="assets/training-light.svg" alt="4 internships, 3 certifications, degree completion expected in 2028." width="100%"></picture>
+
+</div>
 
 ### Internships
 
@@ -153,14 +156,18 @@ I don't follow one fixed path. Each question gets its own route, and a few habit
 
 <a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" alt="GitHub activity summary: number of public repositories and main languages, updated automatically" width="100%"></picture></a>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%"></picture>
+
 </div>
 
 ## Contact
 
 <div align="center">
 
-<img src="assets/banner.svg" alt="Let’s turn messy data into clear decisions." width="100%">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Let’s turn messy data into clear decisions." width="100%"></picture>
 
-<a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
+<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me" width="32%"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" width="32%"></picture></a> <a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" width="32%"></picture></a>
+
+**parvathym133@gmail.com**
 
 </div>
