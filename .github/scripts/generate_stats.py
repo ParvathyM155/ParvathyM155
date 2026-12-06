@@ -25,10 +25,12 @@ def api(path):
 
 
 def collect(user):
+    # public_repos is the same number GitHub shows on the profile, so the card always matches it
+    count = api(f"/users/{user}")["public_repos"]
     repos = [r for r in api(f"/users/{user}/repos?per_page=100&sort=pushed") if not r["fork"]]
     langs = Counter(r["language"] or "Other" for r in repos)
     last_push = max((r["pushed_at"] for r in repos), default=None)
-    return {"repos": len(repos), "langs": langs.most_common(5), "last_push": last_push}
+    return {"repos": count, "langs": langs.most_common(5), "last_push": last_push}
 
 
 def render(data, t):
@@ -58,7 +60,7 @@ def render(data, t):
             o.append(f'<text x="{lx+16:.1f}" y="{y+40}" font-family="{SANS}" font-size="16" fill="{t["fg"]}">{escape(name)} <tspan fill="{t["mut"]}">{n}</tspan></text>')
             lx += 16 + len(f"{name} {n}") * 8.4 + 22
     else:
-        o.append(f'<text x="2" y="124" font-family="{SANS}" font-size="16" fill="{t["mut"]}">The language breakdown appears after the first daily update.</text>')
+        o.append(f'<text x="2" y="124" font-family="{SANS}" font-size="16" fill="{t["mut"]}">The language breakdown appears after the first automatic update.</text>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -66,7 +68,7 @@ def render(data, t):
 if __name__ == "__main__":
     user = sys.argv[1]
     if "--offline" in sys.argv:
-        data = {"repos": 16, "langs": [], "last_push": None, "note": "SQL, machine learning, NLP, EDA and dashboards"}
+        data = {"repos": 17, "langs": [], "last_push": None, "note": "Updates automatically every few hours"}
     else:
         data = collect(user)
     os.makedirs("assets", exist_ok=True)
