@@ -1,19 +1,22 @@
-![Parvathy M, Aspiring Data Analyst](assets/hero-dark.svg#gh-dark-mode-only)
-![Parvathy M, Aspiring Data Analyst](assets/hero-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Parvathy M, Aspiring Data Analyst" width="100%">
+</picture>
 
 **Data analyst in training, focused on fraud analytics, forecasting and NLP.**
 
 I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build end-to-end analytics projects, from messy source data through SQL and Python analysis to models and dashboards, and I check every result against a baseline before I trust it.
 
-[<img src="assets/status-dark.svg#gh-dark-mode-only" alt="Open to work" height="44"><img src="assets/status-light.svg#gh-light-mode-only" alt="Open to work" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-email-dark.svg#gh-dark-mode-only" alt="Email" height="44"><img src="assets/btn-email-light.svg#gh-light-mode-only" alt="Email" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-linkedin-dark.svg#gh-dark-mode-only" alt="LinkedIn" height="44"><img src="assets/btn-linkedin-light.svg#gh-light-mode-only" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
-[<img src="assets/btn-repos-dark.svg#gh-dark-mode-only" alt="Repositories" height="44"><img src="assets/btn-repos-light.svg#gh-light-mode-only" alt="Repositories" height="44">](https://github.com/ParvathyM155?tab=repositories)
+<a href="mailto:parvathym133@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email" height="44"></picture></a>
+<a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
+<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg"><img src="assets/btn-repos-light.svg" alt="Repositories" height="44"></picture></a>
 
 ## Highlights
 
-![200K transactions screened for fraud, 12 fraud patterns found with SQL alone, 73K retail transactions analysed, 98.4% phishing detection accuracy](assets/kpi-dark.svg#gh-dark-mode-only)
-![200K transactions screened for fraud, 12 fraud patterns found with SQL alone, 73K retail transactions analysed, 98.4% phishing detection accuracy](assets/kpi-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kpi-dark.svg">
+  <img src="assets/kpi-light.svg" alt="200K transactions screened for fraud, 12 fraud patterns found with SQL alone, 73K retail transactions analysed, 98.4% phishing detection accuracy" width="100%">
+</picture>
 
 | | |
 |---|---|
@@ -29,8 +32,10 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 ### RedFlag: fraud detection engine in pure SQL
 `MySQL` `window functions` `correlated subqueries`
 
-![A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain](assets/c-net-dark.svg#gh-dark-mode-only)
-![A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain](assets/c-net-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/c-net-dark.svg">
+  <img src="assets/c-net-light.svg" alt="A transaction network where a burst of rapid transactions is flagged as velocity fraud and a chain of linked accounts is flagged as a money-mule chain" width="100%">
+</picture>
 
 - **Problem:** detect fraud in a large transaction set using SQL alone, with no Python and no ML libraries.
 - **Approach:** rule-based detection over 200,000 simulated fintech transactions, using `GROUP BY / HAVING`, correlated subqueries, and window functions (`LAG`, `ROW_NUMBER`).
@@ -41,8 +46,10 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 ### Retail sales analytics and forecasting
 `Python` `Pandas` `Statsmodels` `scikit-learn` `Streamlit` `Plotly`
 
-![Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold](assets/c-bars-dark.svg#gh-dark-mode-only)
-![Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold](assets/c-bars-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/c-bars-dark.svg">
+  <img src="assets/c-bars-light.svg" alt="Category mix and unit price strongly drive revenue, while discount depth and promotions show no measurable effect on units sold" width="100%">
+</picture>
 
 - **Problem:** find out what actually drives revenue across 8 stores, and forecast the next six months.
 - **Approach:** cleaned 73,000 transactions over two years (mixed date formats, net revenue validated against the discount formula), ran a regression-based driver analysis, forecast with Holt-Winters against a seasonal-naive baseline, and segmented stores into 3 behavioural groups with KMeans and PCA.
@@ -53,8 +60,10 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 ### Phishing email detection with NLP
 `Python` `scikit-learn` `TF-IDF`
 
-![Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email](assets/c-gauge-dark.svg#gh-dark-mode-only)
-![Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email](assets/c-gauge-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/c-gauge-dark.svg">
+  <img src="assets/c-gauge-light.svg" alt="Text and metadata features feed a Random Forest classifier, and the gauge swings to 96 percent phishing for an unseen email" width="100%">
+</picture>
 
 - **Problem:** classify emails as phishing or legitimate.
 - **Approach:** combined TF-IDF text features with URL-count and message-length metadata across 82,486 emails, then trained and compared Logistic Regression, Random Forest, Naive Bayes, and a Neural Network on accuracy, precision, recall, and F1.
@@ -65,8 +74,10 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 ### AI GitHub Project Reviewer
 `Python` `TextBlob` `GitHub API` `Streamlit` `Plotly`
 
-![A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output](assets/c-radar-dark.svg#gh-dark-mode-only)
-![A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output](assets/c-radar-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/c-radar-dark.svg">
+  <img src="assets/c-radar-light.svg" alt="A README is scanned and scored on professionalism, hiring appeal and ATS keyword strength, shown as a radar chart of sample output" width="100%">
+</picture>
 
 - **Problem:** give developers recruiter-style feedback on how a project README reads.
 - **Approach:** pulled READMEs through the GitHub API and scored them with rule-based NLP (TextBlob) on professionalism, hiring appeal, and ATS keyword strength.
@@ -96,8 +107,10 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 
 ## Skills
 
-![A grid of skills against projects, with a dot wherever a skill was used](assets/skills-dark.svg#gh-dark-mode-only)
-![A grid of skills against projects, with a dot wherever a skill was used](assets/skills-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <img src="assets/skills-light.svg" alt="A grid of skills against projects, with a dot wherever a skill was used" width="100%">
+</picture>
 
 | | |
 |---|---|
@@ -119,12 +132,14 @@ I'm a BCA (Hons.) student in Artificial Intelligence and Data Science. I build e
 
 ## GitHub activity
 
-![GitHub activity summary](assets/stats-dark.svg#gh-dark-mode-only)
-![GitHub activity summary](assets/stats-light.svg#gh-light-mode-only)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img src="assets/stats-light.svg" alt="GitHub activity summary" width="100%">
+</picture>
 
 ## Contact
 
-I'm open to data analyst internships and entry-level roles. The fastest way to reach me is by email or LinkedIn.
+I'm looking for data analyst internships. The fastest way to reach me is by email or LinkedIn.
 
-[<img src="assets/btn-email-dark.svg#gh-dark-mode-only" alt="Email" height="44"><img src="assets/btn-email-light.svg#gh-light-mode-only" alt="Email" height="44">](mailto:parvathym133@gmail.com)
-[<img src="assets/btn-linkedin-dark.svg#gh-dark-mode-only" alt="LinkedIn" height="44"><img src="assets/btn-linkedin-light.svg#gh-light-mode-only" alt="LinkedIn" height="44">](https://www.linkedin.com/in/parvathym155)
+<a href="mailto:parvathym133@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email" height="44"></picture></a>
+<a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" height="44"></picture></a>
