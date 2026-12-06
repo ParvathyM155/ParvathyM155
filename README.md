@@ -128,7 +128,7 @@ Across my projects, the same habits show up:
 
 ### Certifications
 
-**Data analytics (highest relevance)**
+**Data analytics**
 
 - **Remote Sensing Data Analytics in Crop Production Forecasting** · ISRO, Indian Institute of Remote Sensing (IIRS), Dehradun · *Jun 2025*
 - **AI/ML for Geodata Analytics** · ISRO, IIRS, Dehradun
