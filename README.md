@@ -163,6 +163,4 @@ I don't follow one fixed path. Each question gets its own route, and a few habit
 
 <a href="mailto:parvathym155@gmail.com?subject=Hello%20Parvathy"><img src="assets/ticket-email.svg" alt="Email Parvathy: an airmail envelope addressed to parvathym155@gmail.com" width="31%"></a> <a href="https://www.linkedin.com/in/parvathym155"><img src="assets/ticket-linkedin.svg" alt="LinkedIn: a visitor pass for in/parvathym155" width="31%"></a> <a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/ticket-portfolio.svg" alt="Portfolio: an admit-one ticket from Raw data to Insight" width="31%"></a>
 
-**parvathym155@gmail.com**
-
 </div>
