@@ -8,9 +8,10 @@ from collections import Counter
 from datetime import datetime
 from xml.sax.saxutils import escape
 
-INK, MUT, PANEL, LINE, DIM = "#F2F6FF", "#A3B5D6", "#0F182B", "#25365A", "#5F7299"
-SEG = ["#2DD4BF", "#38BDF8", "#A78BFA", "#F5C26B", "#FB7185"]
-FONT = "Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
+INK, MUT, PAPER, RULE, FAINT = "#1B1F2A", "#5D6272", "#FBF8F1", "#D8CDB5", "#8E93A2"
+SEG = ["#E4572E", "#0F766E", "#2F55B5", "#B7791F", "#7A3E9D"]
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif"
+SERIF = "Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif"
 
 
 def api(path):
@@ -30,48 +31,50 @@ def collect(user):
     return {"repos": count, "langs": langs.most_common(5), "last_push": last_push}
 
 
-def text(x, y, s, size, wt, fill, anchor="start"):
-    return (f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}" font-weight="{wt}" '
-            f'fill="{fill}" text-anchor="{anchor}">{escape(str(s))}</text>')
+def text(x, y, s, size, wt, fill, anchor="start", font=FONT, extra=""):
+    return (f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{wt}" '
+            f'fill="{fill}" text-anchor="{anchor}" {extra}>{escape(str(s))}</text>')
 
 
 def render(d):
     W, H = 1200, 200
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">',
          f'<title id="t">GitHub activity</title><desc id="d">{d["repos"]} public repositories and their main languages.</desc>',
-         '<style>.b{animation:g 1.2s cubic-bezier(.3,.7,.2,1) both;transform-origin:left;transform-box:fill-box}'
-         '@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
-         '@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>',
-         f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="24" fill="{PANEL}" stroke="{LINE}"/>']
-    o.append(text(48, 108, d["repos"], 76, 800, SEG[0]))
-    nx = 48 + 46 * len(str(d["repos"])) + 18
-    o.append(text(nx, 80, "public", 19, 700, INK))
-    o.append(text(nx, 104, "repositories", 19, 700, INK))
+         '<style>.b{transform-box:fill-box;transform-origin:left center;animation:g 7s ease-in-out infinite}'
+         '@keyframes g{0%{transform:scaleX(0)}25%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}'
+         '.n{animation:r .8s ease both}@keyframes r{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}'
+         '@media (prefers-reduced-motion:reduce){.b,.n{animation:none}}</style>',
+         f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="22" fill="{PAPER}" stroke="{RULE}"/>']
+    o.append(text(48, 112, d["repos"], 80, 700, SEG[0], font=SERIF, extra='class="n"'))
+    nx = 48 + 44 * len(str(d["repos"])) + 20
+    o.append(text(nx, 80, "public", 20, 700, INK, font=SERIF))
+    o.append(text(nx, 106, "repositories", 20, 700, INK, font=SERIF))
     if d.get("last_push"):
         dt = datetime.strptime(d["last_push"], "%Y-%m-%dT%H:%M:%SZ")
         sub = "Latest push " + dt.strftime("%d %b %Y").lstrip("0")
     else:
         sub = d.get("note", "")
-    o.append(text(48, 156, sub, 14, 400, MUT))
-    o.append(f'<line x1="400" y1="36" x2="400" y2="164" stroke="{LINE}"/>')
+    o.append(text(48, 158, sub, 14, 400, MUT, font=SERIF, extra='font-style="italic"'))
+    o.append(f'<line x1="400" y1="36" x2="400" y2="164" stroke="{RULE}"/>')
     langs = d.get("langs") or []
     x0, x1, y = 440, 1152, 82
     if langs:
-        o.append(text(x0, 54, "Main languages across my repositories", 14, 500, MUT))
+        o.append(text(x0, 54, "Main languages across my repositories", 14, 400, MUT, font=SERIF, extra='font-style="italic"'))
         total = sum(n for _, n in langs)
         x, lx = x0, x0
         for i, (name, n) in enumerate(langs):
             w = (x1 - x0) * n / total
             c = SEG[i % 5]
-            o.append(f'<rect class="b" style="animation-delay:{i*.12:.2f}s" x="{x:.1f}" y="{y}" width="{max(w-4,6):.1f}" height="14" rx="7" fill="{c}"/>')
+            o.append(f'<rect class="b" style="animation-delay:{i*.15:.2f}s" x="{x:.1f}" y="{y}" width="{max(w-4,6):.1f}" height="14" rx="4" fill="{c}"/>')
             x += w
             label = f"{name} {n}"
-            o.append(f'<circle cx="{lx+6:.1f}" cy="{y+56}" r="6" fill="{c}"/>')
-            o.append(text(lx + 18, y + 61, label, 14, 600, INK))
-            lx += 38 + len(label) * 8
+            o.append(f'<rect x="{lx:.1f}" y="{y+50}" width="12" height="12" rx="3" fill="{c}"/>')
+            o.append(text(lx + 20, y + 61, label, 14, 600, INK))
+            lx += 40 + len(label) * 8
     else:
-        o.append(f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="14" rx="7" fill="#16233F"/>')
-        o.append(text(x0, y + 54, "The language breakdown appears after the first automatic update.", 14, 400, MUT))
+        o.append(f'<rect x="{x0}" y="{y}" width="{x1-x0}" height="14" rx="4" fill="#F3EEE2" stroke="{RULE}"/>')
+        o.append(f'<rect class="b" x="{x0}" y="{y}" width="220" height="14" rx="4" fill="{SEG[0]}" fill-opacity=".5"/>')
+        o.append(text(x0, y + 54, "The language breakdown appears after the first automatic update.", 14, 400, MUT, font=SERIF, extra='font-style="italic"'))
     o.append("</svg>")
     return "\n".join(o)
 
