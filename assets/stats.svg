@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-labelledby="t d">
+<title id="t">GitHub activity</title><desc id="d">17 public repositories and their main languages.</desc>
+<style>.b{animation:g 1.2s cubic-bezier(.3,.7,.2,1) both;transform-origin:left;transform-box:fill-box}@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>
+<rect x=".5" y=".5" width="1199" height="199" rx="24" fill="#0F182B" stroke="#25365A"/>
+<text x="48" y="108" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="76" font-weight="800" fill="#2DD4BF" text-anchor="start">17</text>
+<text x="158" y="80" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#F2F6FF" text-anchor="start">public</text>
+<text x="158" y="104" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#F2F6FF" text-anchor="start">repositories</text>
+<text x="48" y="156" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#A3B5D6" text-anchor="start">Updates automatically every few hours</text>
+<line x1="400" y1="36" x2="400" y2="164" stroke="#25365A"/>
+<rect x="440" y="82" width="712" height="14" rx="7" fill="#16233F"/>
+<text x="440" y="136" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#A3B5D6" text-anchor="start">The language breakdown appears after the first automatic update.</text>
+</svg>

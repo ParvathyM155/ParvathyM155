@@ -1,43 +1,45 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Parvathy M. I turn messy data into clear, useful answers. Data analytics, machine learning, NLP, SQL, forecasting and dashboards, shown as floating windows with a sales forecast chart, a SQL fraud rule, a neural-network classifier and a phishing-email scan." width="100%"></picture>
+<img src="assets/hero.svg" alt="Parvathy M. BCA (H), AI and Data Science. Machine learning, NLP, SQL, data analytics and explainable AI." width="100%">
 
-<a href="#featured-projects"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-projects-dark.svg"><img src="assets/nav-projects-light.svg" alt="Projects" width="23%"></picture></a> <a href="#skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-skills-dark.svg"><img src="assets/nav-skills-light.svg" alt="Skills" width="23%"></picture></a> <a href="#education-and-training"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-training-dark.svg"><img src="assets/nav-training-light.svg" alt="Education" width="23%"></picture></a> <a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nav-contact-dark.svg"><img src="assets/nav-contact-light.svg" alt="Contact" width="23%"></picture></a>
+<br>
 
-<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me" width="32%"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" width="32%"></picture></a> <!-- TODO: replace this link with your portfolio URL when it is ready -->
-<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" width="32%"></picture></a>
+<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><img src="assets/btn-email.svg" alt="Email Parvathy at parvathym133@gmail.com" width="32%"></a>
+<a href="https://www.linkedin.com/in/parvathym155"><img src="assets/btn-linkedin.svg" alt="Parvathy on LinkedIn, in/parvathym155" width="32%"></a>
+<!-- TODO: replace "#" below with your portfolio URL once it is ready -->
+<a href="#"><img src="assets/btn-portfolio.svg" alt="Portfolio, coming soon" width="32%"></a>
+
+<br>
+
+[**Projects**](#featured-projects) &nbsp;·&nbsp; [**Skills**](#skills) &nbsp;·&nbsp; [**How I work**](#how-i-work) &nbsp;·&nbsp; [**Internships**](#internships) &nbsp;·&nbsp; [**Certifications**](#certifications) &nbsp;·&nbsp; [**Contact**](#contact)
 
 </div>
 
-**I work across data analytics, machine learning and NLP.** I enjoy the unglamorous half of analytics: cleaning messy data, finding the question worth asking, and explaining the answer so someone can act on it. I build end-to-end projects, from raw data through SQL and Python analysis to models and dashboards, and I check every result against a baseline before I trust it.
+<br>
+
+I work across data analytics and machine learning, and I enjoy the unglamorous half of the job: cleaning messy data, finding the question worth asking, and explaining the answer so someone can act on it. I build end-to-end projects, from raw data through SQL and Python analysis to models, NLP and dashboards, and I check every result against a baseline before I trust it.
 
 | | |
 |---|---|
-| **Works with** | Data cleaning, exploratory analysis, SQL, dashboards and reporting, applied machine learning |
+| **Works with** | Data cleaning, exploratory analysis, SQL, dashboards and reporting, applied machine learning, NLP |
 | **Core stack** | SQL (MySQL), Python (Pandas, NumPy, scikit-learn), Streamlit, Plotly, Power BI, Excel |
-| **Education** | BCA (Hons.), AI and Data Science, Chinmaya Vishwa Vidyapeeth, Ernakulam (expected 2028) |
-| **Training** | 4 internships and 3 certifications, including ISRO-IIRS and IBM |
+| **Training** | 4 internships and 4 certifications, including ISRO-IIRS and IBM |
 | **Based in** | Thrissur, Kerala, India |
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%"></picture>
-
-</div>
 
 ## Featured Projects
 
-Tap a card to open the repository.
+Each card links to its repository. The collapsible notes below give the problem, approach and result behind every number.
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155/redflag-sql"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-redflag-dark.svg"><img src="assets/card-redflag-light.svg" alt="RedFlag, fraud detection in pure SQL. A graph of accounts with a flagged money-mule chain. Result: 12 fraud patterns. MySQL and window functions." width="49%"></picture></a> <a href="https://github.com/ParvathyM155/retail-sales-forecasting"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sales-dark.svg"><img src="assets/card-sales-light.svg" alt="Sales forecasting, retail analytics across 8 stores. A line chart with a six-month Holt-Winters forecast. Result: 73K transactions cleaned. Pandas, Holt-Winters, Streamlit." width="49%"></picture></a>
-
-<a href="https://github.com/ParvathyM155/phishing-email-detection"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-phishing-dark.svg"><img src="assets/card-phishing-light.svg" alt="Phishing detection, NLP classification of emails. A flagged email next to a bar chart comparing four classifiers, with the Random Forest highest. Result: 98.41 percent accuracy. TF-IDF and Random Forest." width="49%"></picture></a> <a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-reviewer-dark.svg"><img src="assets/card-reviewer-light.svg" alt="Project Reviewer, recruiter-style README scoring. A README beside a radar chart of professionalism, hiring appeal and ATS keywords. Result: 3 scores per README. NLP, GitHub API, Streamlit." width="49%"></picture></a>
+<a href="https://github.com/ParvathyM155/redflag-sql"><img src="assets/card-redflag.svg" alt="RedFlag, fraud detection in pure SQL. 12 fraud patterns across 200,000 transactions." width="49%"></a>
+<a href="https://github.com/ParvathyM155/retail-sales-forecasting"><img src="assets/card-sales.svg" alt="Retail Sales Forecasting. 73,000 transactions cleaned and analysed." width="49%"></a>
+<a href="https://github.com/ParvathyM155/phishing-email-detection"><img src="assets/card-phishing.svg" alt="Phishing Email Detection. 98.41 percent accuracy on 82,486 emails." width="49%"></a>
+<a href="https://github.com/ParvathyM155/AI-Github-Project-Reviewer"><img src="assets/card-reviewer.svg" alt="AI GitHub Project Reviewer. Three scores per README." width="49%"></a>
 
 </div>
 
-**Behind the numbers** (tap to expand)
+<br>
 
 <details>
 <summary><b>RedFlag: fraud detection in pure SQL</b> &nbsp;·&nbsp; <code>MySQL</code> <code>window functions</code> <code>subqueries</code></summary>
@@ -91,11 +93,13 @@ Tap a card to open the repository.
 
 </details>
 
-There is more where these came from, including EDA write-ups, dashboards and smaller ML experiments such as [Netflix Data Exploration](https://github.com/ParvathyM155/Netflix_Data_Exploration), [Fake News Detection](https://github.com/ParvathyM155/fake-news-detection) and [SpendDNA](https://github.com/ParvathyM155/SpendDNA--Transaction_Analysis). The full collection is one click away.
+There is more where these came from, including EDA write-ups, dashboards and smaller ML experiments such as [Netflix Data Exploration](https://github.com/ParvathyM155/Netflix_Data_Exploration), [Fake News Detection](https://github.com/ParvathyM155/fake-news-detection) and [SpendDNA](https://github.com/ParvathyM155/SpendDNA--Transaction_Analysis). The full collection is on my [repositories page](https://github.com/ParvathyM155?tab=repositories).
+
+## Skills
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg"><img src="assets/btn-repos-light.svg" alt="View all repositories" width="350"></picture></a>
+<img src="assets/skills.svg" alt="Skills grouped into six areas. Data analysis and SQL: SQL (MySQL), window functions, joins and subqueries, data cleaning, EDA, statistical analysis, Pandas, NumPy, Excel, RDBMS. Machine learning: scikit-learn, supervised classification, predictive analytics, feature engineering, anomaly detection, Statsmodels, KMeans, PCA, Holt-Winters. NLP and explainable AI: TF-IDF, spaCy, Sentence Transformers, TextBlob, SHAP. Visualisation and reporting: Power BI, Streamlit, Plotly, Matplotlib, Seaborn, Excel dashboards. Languages: Python, SQL, R, Java, C, Kotlin. Tools and development: Git, GitHub, Jupyter, MySQL Workbench, BigQuery, GCP, Flask, HTML, CSS, JavaScript, REST APIs, Android with Jetpack Compose." width="100%">
 
 </div>
 
@@ -105,58 +109,29 @@ I don't follow one fixed path. Each question gets its own route, and a few habit
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-1-dark.svg"><img src="assets/how-1-light.svg" alt="1. The question picks the route. Some projects are pure SQL, some are Excel or plain pandas and NumPy, and others need machine learning. I reach for the simplest tool that answers the question." width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-2-dark.svg"><img src="assets/how-2-light.svg" alt="2. Check the data before trusting it. Mixed date formats, duplicates, typos, missing values and inconsistent salary or transaction formats get fixed and verified first, so the analysis rests on data I trust." width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-3-dark.svg"><img src="assets/how-3-light.svg" alt="3. Compare before I conclude. I test alternatives side by side, such as several classifiers on the same metrics, or from-scratch models against scikit-learn, instead of trusting a single result." width="100%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/how-4-dark.svg"><img src="assets/how-4-light.svg" alt="4. Finish with something usable. Most projects end as a dashboard, an app, a report or a website, not just a notebook." width="100%"></picture>
+<img src="assets/workflow.svg" alt="Four habits. One: the question picks the route, using the simplest tool that answers it. Two: check the data before trusting it. Three: compare before concluding. Four: finish with something usable, such as a dashboard, app, report or site." width="100%">
 
 </div>
 
-## Skills
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" alt="Skills in six groups. Languages: Python, SQL, R, Java, C, Kotlin. Analysis: data cleaning, SQL, EDA, statistics, joins, window functions, Excel, pivot tables. Visualisation: Power BI, Streamlit, Plotly, Matplotlib, Seaborn, Excel. ML and NLP: scikit-learn, Statsmodels, KMeans, PCA, Holt-Winters, SHAP, TF-IDF, spaCy. Tools: Pandas, NumPy, MySQL, BigQuery, GCP, Git, GitHub, Jupyter. Development: Flask, HTML, CSS, JavaScript, APIs, Android." width="100%"></picture>
-
-</div>
-
-## Education and Training
-
-<div align="center">
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/training-dark.svg"><img src="assets/training-light.svg" alt="4 internships, 3 certifications, degree completion expected in 2028." width="100%"></picture>
-
-</div>
-
-### Internships
+## Internships
 
 - **AI and Machine Learning Intern** · Indian Institute of Computing and Technology (IICT) · *Jun to Jul 2026*
 - **Virtual Intern, Conversational Data Analysis with LLMs** · VOIS, with AICTE, Vodafone Idea Foundation and Edunet Foundation · *Sep to Oct 2025*
 - **Artificial Intelligence Intern** · AICTE and Edunet Foundation with IBM SkillsBuild · *Jun to Jul 2025 (6 weeks)*
 - **Data Analytics Intern** · Unlox with Finsentsis (Job Bridge Initiative, Unlox Edge certification)
 
-### Certifications
-
-**Data analytics (highest relevance)**
+## Certifications
 
 - **Remote Sensing Data Analytics in Crop Production Forecasting** · ISRO, Indian Institute of Remote Sensing (IIRS), Dehradun · *Jun 2025*
 - **AI/ML for Geodata Analytics** · ISRO, IIRS, Dehradun
-
-**Programming foundation**
-
+- **Watson Services (Rapid AI Development)** · IBM · *Sep 2025*
 - **Introduction to Python** · IBM Career Education Program · *Jan 2025*
 
-### Education
-
-- **BCA (Hons.), Artificial Intelligence and Data Science** · Chinmaya Vishwa Vidyapeeth, Ernakulam · *2024 to 2028 (expected)*
-
-## GitHub activity
+## GitHub Activity
 
 <div align="center">
 
-<a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" alt="GitHub activity summary: number of public repositories and main languages, updated automatically" width="100%"></picture></a>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" alt="" width="100%"></picture>
+<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/stats.svg" alt="GitHub activity summary: number of public repositories and main languages, updated automatically" width="100%"></a>
 
 </div>
 
@@ -164,10 +139,10 @@ I don't follow one fixed path. Each question gets its own route, and a few habit
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" alt="Let’s turn messy data into clear decisions." width="100%"></picture>
+<img src="assets/quote.svg" alt="Clean data, honest models, clear decisions. Every dataset has a question worth asking." width="100%">
 
-<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="Email me" width="32%"></picture></a> <a href="https://www.linkedin.com/in/parvathym155"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" width="32%"></picture></a> <a href="https://github.com/ParvathyM155?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" width="32%"></picture></a>
-
-**parvathym133@gmail.com**
+<a href="mailto:parvathym133@gmail.com?subject=Hello%20Parvathy"><img src="assets/btn-email.svg" alt="Email Parvathy at parvathym133@gmail.com" width="32%"></a>
+<a href="https://www.linkedin.com/in/parvathym155"><img src="assets/btn-linkedin.svg" alt="Parvathy on LinkedIn, in/parvathym155" width="32%"></a>
+<a href="https://github.com/ParvathyM155?tab=repositories"><img src="assets/btn-github.svg" alt="All repositories on GitHub" width="32%"></a>
 
 </div>
