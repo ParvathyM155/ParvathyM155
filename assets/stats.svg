@@ -5,8 +5,22 @@
 <text x="48" y="108" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="76" font-weight="800" fill="#2DD4BF" text-anchor="start">17</text>
 <text x="158" y="80" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#F2F6FF" text-anchor="start">public</text>
 <text x="158" y="104" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#F2F6FF" text-anchor="start">repositories</text>
-<text x="48" y="156" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#A3B5D6" text-anchor="start">Updates automatically every few hours</text>
+<text x="48" y="156" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#A3B5D6" text-anchor="start">Latest push 7 Dec 2026</text>
 <line x1="400" y1="36" x2="400" y2="164" stroke="#25365A"/>
-<rect x="440" y="82" width="712" height="14" rx="7" fill="#16233F"/>
-<text x="440" y="136" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#A3B5D6" text-anchor="start">The language breakdown appears after the first automatic update.</text>
+<text x="440" y="54" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#A3B5D6" text-anchor="start">Main languages across my repositories</text>
+<rect class="b" style="animation-delay:0.00s" x="440.0" y="82" width="456.7" height="14" rx="7" fill="#2DD4BF"/>
+<circle cx="446.0" cy="138" r="6" fill="#2DD4BF"/>
+<text x="458" y="143" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F2F6FF" text-anchor="start">Jupyter Notebook 11</text>
+<rect class="b" style="animation-delay:0.12s" x="900.7" y="82" width="79.8" height="14" rx="7" fill="#38BDF8"/>
+<circle cx="636.0" cy="138" r="6" fill="#38BDF8"/>
+<text x="648" y="143" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F2F6FF" text-anchor="start">Other 2</text>
+<rect class="b" style="animation-delay:0.24s" x="984.5" y="82" width="79.8" height="14" rx="7" fill="#A78BFA"/>
+<circle cx="730.0" cy="138" r="6" fill="#A78BFA"/>
+<text x="742" y="143" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F2F6FF" text-anchor="start">Python 2</text>
+<rect class="b" style="animation-delay:0.36s" x="1068.2" y="82" width="37.9" height="14" rx="7" fill="#F5C26B"/>
+<circle cx="832.0" cy="138" r="6" fill="#F5C26B"/>
+<text x="844" y="143" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F2F6FF" text-anchor="start">SQL 1</text>
+<rect class="b" style="animation-delay:0.48s" x="1110.1" y="82" width="37.9" height="14" rx="7" fill="#FB7185"/>
+<circle cx="910.0" cy="138" r="6" fill="#FB7185"/>
+<text x="922" y="143" font-family="Inter,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#F2F6FF" text-anchor="start">HTML 1</text>
 </svg>
