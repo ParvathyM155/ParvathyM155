@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-labelledby="t d">
-<title id="t">GitHub activity</title><desc id="d">17 public repositories and their main languages.</desc>
+<title id="t">GitHub activity</title><desc id="d">18 public repositories and their main languages.</desc>
 <style>.b{transform-box:fill-box;transform-origin:left center;animation:g 7s ease-in-out infinite}@keyframes g{0%{transform:scaleX(0)}25%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}.n{animation:r .8s ease both}@keyframes r{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.b,.n{animation:none}}</style>
 <rect x=".5" y=".5" width="1199" height="199" rx="22" fill="#FBF8F1" stroke="#D8CDB5"/>
-<text x="48" y="112" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="80" font-weight="700" fill="#E4572E" text-anchor="start" class="n">17</text>
+<text x="48" y="112" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="80" font-weight="700" fill="#E4572E" text-anchor="start" class="n">18</text>
 <text x="156" y="80" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="20" font-weight="700" fill="#1B1F2A" text-anchor="start" >public</text>
 <text x="156" y="106" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="20" font-weight="700" fill="#1B1F2A" text-anchor="start" >repositories</text>
-<text x="48" y="158" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="14" font-weight="400" fill="#5D6272" text-anchor="start" font-style="italic">Latest push 7 Dec 2026</text>
+<text x="48" y="158" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="14" font-weight="400" fill="#5D6272" text-anchor="start" font-style="italic">Latest push 8 Dec 2026</text>
 <line x1="400" y1="36" x2="400" y2="164" stroke="#D8CDB5"/>
 <text x="440" y="54" font-family="Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman',serif" font-size="14" font-weight="400" fill="#5D6272" text-anchor="start" font-style="italic">Main languages across my repositories</text>
-<rect class="b" style="animation-delay:0.00s" x="440.0" y="82" width="456.7" height="14" rx="4" fill="#E4572E"/>
+<rect class="b" style="animation-delay:0.00s" x="440.0" y="82" width="470.7" height="14" rx="4" fill="#E4572E"/>
 <rect x="440.0" y="132" width="12" height="12" rx="3" fill="#E4572E"/>
-<text x="460" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >Jupyter Notebook 11</text>
-<rect class="b" style="animation-delay:0.15s" x="900.7" y="82" width="79.8" height="14" rx="4" fill="#0F766E"/>
+<text x="460" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >Jupyter Notebook 12</text>
+<rect class="b" style="animation-delay:0.15s" x="914.7" y="82" width="75.1" height="14" rx="4" fill="#0F766E"/>
 <rect x="632.0" y="132" width="12" height="12" rx="3" fill="#0F766E"/>
 <text x="652" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >Other 2</text>
-<rect class="b" style="animation-delay:0.30s" x="984.5" y="82" width="79.8" height="14" rx="4" fill="#2F55B5"/>
+<rect class="b" style="animation-delay:0.30s" x="993.8" y="82" width="75.1" height="14" rx="4" fill="#2F55B5"/>
 <rect x="728.0" y="132" width="12" height="12" rx="3" fill="#2F55B5"/>
 <text x="748" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >Python 2</text>
-<rect class="b" style="animation-delay:0.45s" x="1068.2" y="82" width="37.9" height="14" rx="4" fill="#B7791F"/>
+<rect class="b" style="animation-delay:0.45s" x="1072.9" y="82" width="35.6" height="14" rx="4" fill="#B7791F"/>
 <rect x="832.0" y="132" width="12" height="12" rx="3" fill="#B7791F"/>
 <text x="852" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >SQL 1</text>
-<rect class="b" style="animation-delay:0.60s" x="1110.1" y="82" width="37.9" height="14" rx="4" fill="#7A3E9D"/>
+<rect class="b" style="animation-delay:0.60s" x="1112.4" y="82" width="35.6" height="14" rx="4" fill="#7A3E9D"/>
 <rect x="912.0" y="132" width="12" height="12" rx="3" fill="#7A3E9D"/>
 <text x="932" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#1B1F2A" text-anchor="start" >HTML 1</text>
 </svg>
